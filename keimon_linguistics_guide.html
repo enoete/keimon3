@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Keimon's Linguistics Adventure 🌴</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Righteous&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root{
+  --sun:#FFB703;--sea:#0096C7;--sand:#F4E4C1;--palm:#2D6A4F;
+  --coral:#FF6B6B;--sky:#90E0EF;--night:#023E8A;--white:#FFFFFF;
+  --cream:#FFFDF7;--mango:#FF9B00;--hibiscus:#E63946;--lime:#52B788;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:#1a1a2e;overflow-x:hidden;}
+
+/* ===== ANIMATED WAVE HERO ===== */
+.hero{
+  background:linear-gradient(160deg,var(--night) 0%,var(--sea) 60%,var(--sky) 100%);
+  padding:60px 20px 80px;text-align:center;position:relative;overflow:hidden;
+}
+.hero-stars{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none;}
+.star{position:absolute;background:white;border-radius:50%;animation:twinkle 2s ease-in-out infinite;}
+@keyframes twinkle{0%,100%{opacity:0.2;transform:scale(1);}50%{opacity:1;transform:scale(1.4);}}
+.wave{position:absolute;bottom:0;left:0;right:0;height:50px;
+  background:var(--cream);clip-path:ellipse(55% 100% at 50% 100%);}
+.hero h1{font-family:'Righteous',cursive;font-size:clamp(1.9rem,5.5vw,3.5rem);color:white;
+  text-shadow:0 3px 15px rgba(0,0,0,0.3);margin:14px 0 8px;line-height:1.2;}
+.hero p{color:var(--sky);font-size:1.05rem;font-weight:700;}
+.island-emoji{font-size:3rem;display:block;animation:sway 3s ease-in-out infinite;}
+@keyframes sway{0%,100%{transform:rotate(-4deg);}50%{transform:rotate(4deg);}}
+
+/* ===== NAV ===== */
+.nav-wrap{position:sticky;top:0;z-index:100;background:var(--night);
+  padding:10px 12px;display:flex;gap:7px;flex-wrap:wrap;justify-content:center;
+  box-shadow:0 4px 20px rgba(0,0,0,0.3);}
+.nav-btn{background:rgba(255,255,255,0.1);color:var(--sky);border:1px solid rgba(255,255,255,0.2);
+  border-radius:22px;padding:7px 14px;font-family:'Nunito',sans-serif;font-weight:800;
+  font-size:0.8rem;cursor:pointer;transition:all 0.2s;white-space:nowrap;}
+.nav-btn:hover{background:var(--sea);color:white;transform:translateY(-2px);}
+.nav-btn.active{background:var(--sun);color:var(--night);border-color:var(--sun);}
+
+/* ===== SECTIONS ===== */
+.section{display:none;max-width:940px;margin:0 auto;padding:28px 18px 60px;animation:fadeUp 0.4s ease;}
+.section.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* ===== CARDS ===== */
+.card{background:white;border-radius:22px;padding:26px;margin-bottom:22px;
+  box-shadow:0 6px 28px rgba(0,0,0,0.07);border-top:5px solid var(--sea);}
+.card.sun{border-top-color:var(--sun);}
+.card.palm{border-top-color:var(--palm);}
+.card.coral{border-top-color:var(--coral);}
+.card.mango{border-top-color:var(--mango);}
+.card.hibiscus{border-top-color:var(--hibiscus);}
+.card.night{border-top-color:var(--night);}
+.card h2{font-family:'Righteous',cursive;font-size:1.45rem;margin-bottom:14px;
+  display:flex;align-items:center;gap:10px;}
+.card p{line-height:1.85;margin-bottom:12px;font-size:0.96rem;}
+.card p:last-child{margin-bottom:0;}
+
+.sec-title{font-family:'Righteous',cursive;font-size:1.9rem;text-align:center;
+  margin-bottom:20px;color:var(--night);}
+.sec-title span{color:var(--sea);}
+
+/* ===== BUBBLE ===== */
+.bubble{display:flex;gap:14px;align-items:flex-start;
+  background:#f7f9fc;border-radius:18px;padding:17px;margin:14px 0;
+  box-shadow:0 2px 10px rgba(0,0,0,0.05);}
+.av{width:54px;height:54px;border-radius:50%;flex-shrink:0;display:flex;
+  align-items:center;justify-content:center;font-size:1.6rem;
+  box-shadow:0 3px 10px rgba(0,0,0,0.12);border:3px solid white;}
+.bname{font-weight:900;font-size:0.75rem;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:5px;}
+.btext p{font-size:0.93rem;line-height:1.75;}
+
+/* ===== HIGHLIGHT BOX ===== */
+.hbox{border-radius:14px;padding:16px 20px;margin:12px 0;font-size:0.93rem;
+  line-height:1.85;font-weight:600;border-left:5px solid var(--sun);
+  background:linear-gradient(135deg,#FFF8E7,#FFFDF5);}
+.hbox.sea{border-left-color:var(--sea);background:linear-gradient(135deg,#E6F7FF,#F0FBFF);}
+.hbox.palm{border-left-color:var(--palm);background:linear-gradient(135deg,#E6F5EC,#F0FAF3);}
+.hbox.coral{border-left-color:var(--coral);background:linear-gradient(135deg,#FFE8E8,#FFF3F3);}
+.hbox.night{border-left-color:var(--night);background:linear-gradient(135deg,#E6EAF5,#F0F3FB);}
+
+/* ===== TABLE ===== */
+.dtable{width:100%;border-collapse:collapse;border-radius:14px;overflow:hidden;
+  box-shadow:0 3px 14px rgba(0,0,0,0.07);margin:12px 0;font-size:0.89rem;}
+.dtable th{background:var(--night);color:white;padding:13px 14px;
+  font-family:'Righteous',cursive;font-size:0.95rem;text-align:left;}
+.dtable th:first-child{background:var(--sea);}
+.dtable td{padding:11px 14px;border-bottom:1px solid #f0f0f0;line-height:1.6;}
+.dtable tr:nth-child(even) td{background:#f8f9fc;}
+.dtable tr:last-child td{border-bottom:none;}
+.dtable td:first-child{font-weight:800;}
+
+/* ===== IPA SOUND BUTTON ===== */
+.sound-grid{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;}
+.sound-btn{
+  background:var(--night);color:var(--sky);border:2px solid var(--sea);
+  border-radius:12px;padding:12px 16px;font-family:'Righteous',cursive;
+  font-size:1rem;cursor:pointer;transition:all 0.2s;text-align:center;min-width:80px;
+}
+.sound-btn:hover{background:var(--sea);color:white;transform:scale(1.06);}
+.sound-btn.active{background:var(--sun);color:var(--night);border-color:var(--sun);}
+.sound-btn span{display:block;font-size:0.7rem;font-family:'Nunito',sans-serif;
+  font-weight:700;opacity:0.8;margin-top:3px;}
+#soundInfo{background:var(--night);color:white;border-radius:14px;padding:18px 22px;
+  margin-top:14px;min-height:60px;font-size:0.95rem;line-height:1.7;
+  transition:all 0.3s;font-weight:600;}
+
+/* ===== ARTICULATION DIAGRAM ===== */
+.artic-wrap{background:linear-gradient(135deg,var(--night),#034e6b);
+  border-radius:18px;padding:22px;margin:14px 0;color:white;}
+.artic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:14px;}
+.artic-card{background:rgba(255,255,255,0.1);border-radius:12px;padding:12px;
+  text-align:center;cursor:pointer;transition:all 0.2s;border:2px solid transparent;}
+.artic-card:hover{background:rgba(255,255,255,0.2);border-color:var(--sun);}
+.artic-card.selected{background:rgba(255,183,3,0.3);border-color:var(--sun);}
+.artic-card h4{font-family:'Righteous',cursive;font-size:0.9rem;margin-bottom:5px;color:var(--sun);}
+.artic-card p{font-size:0.75rem;opacity:0.85;line-height:1.5;}
+#articInfo{background:rgba(255,255,255,0.12);border-radius:12px;padding:14px 18px;
+  margin-top:14px;font-size:0.9rem;line-height:1.7;min-height:50px;
+  border-left:4px solid var(--sun);}
+
+/* ===== MORPHEME BUILDER ===== */
+.morph-builder{background:white;border-radius:18px;padding:22px;
+  box-shadow:0 4px 18px rgba(0,0,0,0.07);}
+.morph-display{background:var(--night);color:var(--sun);border-radius:12px;
+  padding:16px 20px;font-family:'Righteous',cursive;font-size:1.3rem;
+  text-align:center;margin-bottom:16px;min-height:56px;letter-spacing:2px;
+  transition:all 0.3s;}
+.morph-pieces{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:14px;}
+.morph-piece{
+  padding:9px 16px;border-radius:20px;font-weight:800;font-size:0.88rem;
+  cursor:pointer;transition:all 0.2s;user-select:none;border:2px solid transparent;
+}
+.morph-piece.free{background:#E8F5E9;color:var(--palm);border-color:var(--palm);}
+.morph-piece.prefix{background:#E3F2FD;color:var(--night);border-color:var(--sea);}
+.morph-piece.suffix{background:#FFF3E0;color:#B06000;border-color:var(--mango);}
+.morph-piece:hover{transform:scale(1.06);}
+.morph-piece.used{opacity:0.35;cursor:not-allowed;pointer-events:none;}
+.morph-result{background:#f0f9f3;border-radius:10px;padding:12px 16px;
+  font-size:0.92rem;line-height:1.7;font-weight:600;margin-top:10px;
+  border-left:4px solid var(--palm);display:none;}
+
+/* ===== FLIP CARDS ===== */
+.flip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px;margin:12px 0;}
+.flip-card{perspective:1000px;height:140px;cursor:pointer;}
+.flip-inner{position:relative;width:100%;height:100%;transition:transform 0.6s;transform-style:preserve-3d;}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg);}
+.flip-front,.flip-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;
+  border-radius:16px;display:flex;align-items:center;justify-content:center;
+  padding:14px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,0.1);}
+.flip-front{background:linear-gradient(135deg,var(--night),var(--sea));
+  color:white;font-family:'Righteous',cursive;font-size:0.98rem;
+  flex-direction:column;gap:8px;}
+.flip-front .fi{font-size:1.9rem;}
+.flip-back{background:white;transform:rotateY(180deg);border:3px solid var(--palm);
+  font-size:0.81rem;line-height:1.5;color:#1a1a2e;font-weight:700;}
+
+/* ===== DRAG-AND-DROP SORT GAME ===== */
+.sort-pool{display:flex;flex-wrap:wrap;gap:9px;min-height:58px;
+  padding:14px;border:2px dashed #ccc;border-radius:14px;
+  margin-bottom:14px;background:#fafafa;transition:border-color 0.2s;}
+.chip{
+  background:var(--sun);color:var(--night);
+  padding:8px 14px;border-radius:20px;
+  font-weight:800;font-size:0.87rem;
+  cursor:grab;user-select:none;
+  box-shadow:0 2px 6px rgba(0,0,0,0.1);
+  transition:transform 0.15s,box-shadow 0.15s;
+  display:flex;align-items:center;gap:6px;
+  animation:popIn 0.25s ease;
+}
+@keyframes popIn{from{transform:scale(0);}to{transform:scale(1);}}
+.chip:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 5px 14px rgba(0,0,0,0.15);}
+.chip:active{cursor:grabbing;}
+.chip .remove-x{cursor:pointer;font-size:1.05rem;font-weight:900;
+  opacity:0.7;line-height:1;padding:0 2px;transition:opacity 0.2s;}
+.chip .remove-x:hover{opacity:1;}
+.chip.correct{background:var(--lime);color:white;}
+.chip.wrong{background:var(--coral);color:white;}
+.sort-bins{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.sort-bin{border-radius:14px;padding:14px;min-height:90px;
+  border:2px dashed #ccc;text-align:center;
+  transition:border-color 0.2s,background 0.2s;}
+.sort-bin.drag-over{border-color:var(--sea);background:#f0faff;}
+.sort-bin h4{font-family:'Righteous',cursive;font-size:1rem;margin-bottom:8px;color:var(--night);}
+.sort-bin .placed-words{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;min-height:36px;}
+.sort-feedback{margin-top:12px;font-weight:800;font-size:0.92rem;padding:10px 14px;
+  border-radius:10px;display:none;}
+.sort-feedback.show{display:block;}
+.sort-feedback.ok{background:#e6f5ec;color:var(--palm);}
+.sort-feedback.bad{background:#fff0f0;color:var(--coral);}
+
+/* ===== QUIZ ===== */
+.quiz-wrap{background:white;border-radius:22px;padding:28px;
+  box-shadow:0 6px 28px rgba(0,0,0,0.08);}
+.quiz-h{font-family:'Righteous',cursive;font-size:1.85rem;text-align:center;
+  color:var(--night);margin-bottom:6px;}
+.quiz-sub{text-align:center;color:#888;margin-bottom:22px;font-size:0.91rem;}
+.prog-wrap{background:#eee;border-radius:10px;height:10px;margin-bottom:22px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--sea),var(--sun));
+  border-radius:10px;transition:width 0.5s;}
+.qb{background:#f8f9fc;border-radius:16px;padding:20px;margin-bottom:16px;
+  border:2px solid transparent;transition:border-color 0.3s;}
+.qb.correct{border-color:var(--lime);background:#f0faf3;}
+.qb.incorrect{border-color:var(--coral);background:#fff3f3;}
+.qnum{font-size:0.73rem;font-weight:900;text-transform:uppercase;
+  letter-spacing:2px;color:var(--sea);margin-bottom:8px;}
+.qtext{font-size:0.97rem;font-weight:700;margin-bottom:15px;line-height:1.6;}
+.mc-opts{display:flex;flex-direction:column;gap:8px;}
+.mco{background:white;border:2px solid #e0e0e0;border-radius:10px;
+  padding:10px 14px;text-align:left;font-family:'Nunito',sans-serif;
+  font-size:0.91rem;font-weight:700;cursor:pointer;transition:all 0.18s;}
+.mco:hover:not([disabled]){border-color:var(--sea);background:#f0faff;transform:translateX(4px);}
+.mco.sc{border-color:var(--lime);background:#e8faf0;color:#1a5c35;}
+.mco.sw{border-color:var(--coral);background:#fff0f0;color:#c0392b;}
+.mco.show-c{border-color:var(--lime);background:#e8faf0;}
+.mco[disabled]{cursor:not-allowed;opacity:0.7;}
+.tf-opts{display:flex;gap:12px;}
+.tfo{flex:1;padding:13px;border-radius:12px;border:3px solid #e0e0e0;
+  font-family:'Righteous',cursive;font-size:1rem;cursor:pointer;
+  transition:all 0.2s;background:white;}
+.tfo.tc:hover:not([disabled]){border-color:var(--lime);background:#e8faf0;}
+.tfo.fc:hover:not([disabled]){border-color:var(--coral);background:#fff0f0;}
+.tfo.sc{border-color:var(--lime)!important;background:#e8faf0!important;}
+.tfo.sw{border-color:var(--coral)!important;background:#fff0f0!important;}
+.tfo[disabled]{cursor:not-allowed;}
+.match-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.match-col h4{font-weight:900;font-size:0.8rem;text-transform:uppercase;
+  letter-spacing:1px;color:var(--sea);margin-bottom:8px;}
+.mi{background:white;border:2px solid #e0e0e0;border-radius:10px;
+  padding:9px 13px;margin-bottom:7px;cursor:pointer;
+  font-size:0.87rem;font-weight:700;transition:all 0.2s;user-select:none;}
+.mi:hover{border-color:var(--sea);background:#f0faff;}
+.mi.sel-l{border-color:var(--sea);background:#e0f4ff;}
+.mi.matched{border-color:var(--lime);background:#e8faf0;cursor:default;}
+.mi.wrong-m{border-color:var(--coral);background:#fff0f0;animation:shake 0.4s;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
+.fill-sel{background:white;border:2px solid var(--sea);border-radius:7px;
+  padding:4px 9px;font-family:'Nunito',sans-serif;font-size:0.87rem;
+  font-weight:700;cursor:pointer;margin:0 4px;color:#1a1a2e;}
+.fill-sel.c{border-color:var(--lime);background:#e8faf0;}
+.fill-sel.w{border-color:var(--coral);background:#fff0f0;}
+.qfb{display:none;margin-top:11px;padding:10px 14px;border-radius:10px;
+  font-size:0.88rem;font-weight:700;line-height:1.6;}
+.qfb.c{display:block;background:#e8faf0;color:#1a5c35;border-left:4px solid var(--lime);}
+.qfb.w{display:block;background:#fff0f0;color:#c0392b;border-left:4px solid var(--coral);}
+.sub-btn{display:block;width:100%;padding:16px;
+  background:linear-gradient(135deg,var(--night),var(--sea));
+  color:white;border:none;border-radius:14px;font-family:'Righteous',cursive;
+  font-size:1.3rem;cursor:pointer;transition:all 0.2s;margin-top:18px;letter-spacing:1px;}
+.sub-btn:hover{transform:scale(1.02);filter:brightness(1.1);}
+.score-board{display:none;background:linear-gradient(135deg,var(--night),var(--sea));
+  border-radius:20px;padding:40px;text-align:center;color:white;margin-top:18px;}
+.score-board h2{font-family:'Righteous',cursive;font-size:2rem;margin-bottom:8px;}
+.score-num{font-family:'Righteous',cursive;font-size:5rem;line-height:1;color:var(--sun);}
+.score-msg{font-size:1.1rem;font-weight:700;margin-top:12px;}
+.retry-btn{margin-top:18px;padding:12px 36px;background:var(--sun);
+  color:var(--night);border:none;border-radius:26px;font-family:'Righteous',cursive;
+  font-size:1.1rem;cursor:pointer;transition:all 0.2s;}
+.retry-btn:hover{transform:scale(1.05);}
+
+/* ===== MISC ===== */
+.funfact{background:linear-gradient(135deg,#FFF8E7,#FFF3D0);border:2px solid var(--sun);
+  border-radius:13px;padding:13px 17px;margin:12px 0;font-size:0.9rem;line-height:1.75;}
+.funfact::before{content:"🌴 ";}
+.tag{display:inline-block;padding:2px 11px;border-radius:16px;font-size:0.72rem;
+  font-weight:900;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+.tag.sea{background:var(--sea);color:white;}
+.tag.sun{background:var(--sun);color:var(--night);}
+.tag.palm{background:var(--palm);color:white;}
+.tag.coral{background:var(--coral);color:white;}
+.eg{background:var(--night);color:var(--sun);border-radius:10px;
+  padding:10px 15px;margin:8px 0;font-family:monospace;font-size:0.9rem;line-height:1.8;}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+.leg{padding:5px 12px;border-radius:16px;font-size:0.78rem;font-weight:800;}
+
+@media(max-width:600px){
+  .sort-bins,.match-wrap,.tf-opts{grid-template-columns:1fr;flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-stars" id="heroStars"></div>
+  <span class="island-emoji">🌴</span>
+  <h1>Teacher Keimon's<br>Linguistics Adventure!</h1>
+  <p>OLL 131 — Introduction to Language & Linguistics | Made with love 💛</p>
+  <div class="wave"></div>
+</div>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <button class="nav-btn active" onclick="show('intro')">🏠 Welcome</button>
+  <button class="nav-btn" onclick="show('language')">🗣️ Language</button>
+  <button class="nav-btn" onclick="show('branches')">🌿 Branches</button>
+  <button class="nav-btn" onclick="show('phonetics')">🎙️ Phonetics</button>
+  <button class="nav-btn" onclick="show('sounds')">🔊 Sounds</button>
+  <button class="nav-btn" onclick="show('supraseg')">🎵 Stress & Intonation</button>
+  <button class="nav-btn" onclick="show('morphology')">🧩 Morphology</button>
+  <button class="nav-btn" onclick="show('quiz')">🎯 Big Quiz!</button>
+</div>
+
+<!-- ===================== WELCOME ===================== -->
+<div id="intro" class="section active">
+  <div class="sec-title">Welcome Back, <span>Teacher Keimon!</span> 👑</div>
+
+  <div class="card sun">
+    <h2>🌴 From The Classroom to The Caribbean Shore!</h2>
+    <p>Teacher Keimon — you made Oma Lu proud, you made Adiaha cry happy tears, and now we're BACK for the biggest adventure yet! This time we're diving into <strong>Linguistics</strong> — the scientific study of language itself. And what better place to learn about language than right here in St. Kitts, where our words carry the flavour of Frigate Bay, the rhythm of Sugar Mas, and the warmth of every "morning" at The Square!</p>
+    <p>Kerine will be so impressed when she hears what her sister knows. And Jillian? She raised a scholar! 🎉</p>
+
+    <div class="bubble">
+      <div class="av" style="background:var(--sun);">👑</div>
+      <div>
+        <div class="bname" style="color:#8a6000;">Adiaha says...</div>
+        <div class="btext"><p>"Teacher Keimon, you've been speaking language your whole life — from shouting at the ferry terminal to chatting with Oma Lu at Smurfs Barbeque! Linguistics just gives the NAMES to what you already know. You're not starting from scratch — you're just getting the certificate!" 😄</p></div>
+      </div>
+    </div>
+
+    <div class="hbox sea">
+      📚 <strong>What You'll Explore:</strong><br><br>
+      ✅ What language IS and its amazing characteristics<br>
+      ✅ The 6 branches of linguistics (Phonetics, Morphology, Syntax...)<br>
+      ✅ How we make sounds — articulators, vowels, consonants<br>
+      ✅ The IPA — the international alphabet of sounds<br>
+      ✅ Stress, pitch, tone, and intonation<br>
+      ✅ Morphology — how words are built from smaller pieces<br>
+      ✅ Interactive games, flip cards, sound explorer & a BIG quiz!
+    </div>
+  </div>
+</div>
+
+<!-- ===================== LANGUAGE ===================== -->
+<div id="language" class="section">
+  <div class="sec-title">🗣️ <span>What is Language?</span></div>
+
+  <div class="card">
+    <h2>🏝️ Language — The Greatest Human Superpower</h2>
+    <p>Language is a <strong>uniquely human, systematic, symbolic, creative, and dynamic system</strong> of communication. From bargaining at the East Bus Terminal to reciting poetry at Carnival — ALL of that is language at work!</p>
+    <div class="bubble">
+      <div class="av" style="background:var(--hibiscus);">👩</div>
+      <div>
+        <div class="bname" style="color:#a0000f;">Kerine explains...</div>
+        <div class="btext"><p>"Sis, think about it — you, me, Mummy Jillian, the whole crowd at Timothy Hill Lookout during Carnival — we ALL share the same language system without ever agreeing on the rules. That's what makes language so fascinating. It lives in our heads, but it BELONGS to the whole community!"</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card sun">
+    <h2>📖 4 Famous Definitions of Language</h2>
+    <div class="flip-grid" id="langDefFlips"></div>
+  </div>
+
+  <div class="card palm">
+    <h2>✨ 7 Key Characteristics of Language</h2>
+    <p>Linguist <strong>Charles Hockett</strong> described these as the "Design Features" — the things that make human language UNIQUE from all other communication systems (like birdsong or bee dances!):</p>
+    <table class="dtable">
+      <tr><th>Feature</th><th>What It Means</th><th>St. Kitts Example</th></tr>
+      <tr><td>🎲 Arbitrariness</td><td>No natural link between word and meaning</td><td>"Brimstone Hill" — nothing in those sounds makes you picture a fortress!</td></tr>
+      <tr><td>🔄 Duality</td><td>Sounds (meaningless) combine to form words (meaningful)</td><td>/s/ + /ʌ + /n/ = "sun" — each sound means nothing alone, but together: ☀️</td></tr>
+      <tr><td>🚀 Productivity</td><td>Infinite new sentences possible</td><td>Nobody said "The Sugar Cane Festival vibes hit different at Reggae Beach" before — but you understood it!</td></tr>
+      <tr><td>⏰ Displacement</td><td>Talk about things not here/now</td><td>"Remember when we were at Friars Bay last Christmas?" — past, different place, still communicated!</td></tr>
+      <tr><td>👨‍👩‍👧 Cultural Transmission</td><td>Learned socially, not inherited genetically</td><td>Adiaha learned Kittitian English from family at The Square, not from DNA!</td></tr>
+      <tr><td>🔁 Interchangeability</td><td>Both sending AND receiving messages</td><td>At the Ferry Terminal — you talk AND listen to announcements!</td></tr>
+      <tr><td>💬 Semanticity</td><td>Signals carry meaning systematically</td><td>"Carnival coming!" means something specific — not random noise!</td></tr>
+    </table>
+  </div>
+
+  <div class="card sea">
+    <h2>🎭 6 Functions of Language — What Language DOES</h2>
+    <div class="flip-grid" id="funcFlips"></div>
+    <div class="bubble" style="margin-top:16px;">
+      <div class="av" style="background:var(--palm);">👵</div>
+      <div>
+        <div class="bname" style="color:#1a4a30;">Oma Lu at Sugar Mas...</div>
+        <div class="btext"><p>"Chile, one sentence does ALL six things! When Oma Lu says 'Ooh, look at that costume, gyal!' at Sugar Mas — that's EMOTIVE (expressing awe), REFERENTIAL (pointing to the costume), CONATIVE (getting your attention), PHATIC (social bonding), POETIC (the way she said it!), and METALINGUAL (using words to describe what she sees). Language is RICH!" 😄</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card coral">
+    <h2>🌍 Linguistic Universals & Language Families</h2>
+    <div class="hbox">
+      <strong>Linguistic Universals</strong> are features found in ALL human languages:<br>
+      • All languages have nouns and verbs<br>
+      • All languages change over time<br>
+      • All spoken languages have vowels AND consonants<br>
+      • All languages are systematic and rule-governed<br>
+      • No language is "primitive" — they're all equally complex!
+    </div>
+    <p><strong>Noam Chomsky's Universal Grammar (UG)</strong> theory says we're all BORN with a built-in language blueprint. Like how every Kittitian child learns to speak without being explicitly taught grammar rules — the brain has it wired in!</p>
+    <table class="dtable">
+      <tr><th>Language Family</th><th>Examples</th><th>Fun Fact</th></tr>
+      <tr><td>Indo-European</td><td>English, Spanish, Hindi, French</td><td>3.3 billion speakers — the biggest family!</td></tr>
+      <tr><td>Sino-Tibetan</td><td>Mandarin, Cantonese, Burmese</td><td>Second largest — Mandarin alone has 1 billion!</td></tr>
+      <tr><td>Afroasiatic</td><td>Arabic, Hebrew, Amharic</td><td>Ancient family — includes the language of the Bible!</td></tr>
+      <tr><td>Niger-Congo</td><td>Swahili, Zulu, Yoruba</td><td>Most individual languages of any family!</td></tr>
+      <tr><td>Austronesian</td><td>Malay, Tagalog, Hawaiian</td><td>Spans from Madagascar to Hawaii!</td></tr>
+    </table>
+  </div>
+
+  <!-- SORT GAME: Forms of Language -->
+  <div class="card night">
+    <h2>🎮 Sort It! — Forms of Human Language</h2>
+    <p>Drag each description into the correct bin!</p>
+    <div class="sort-pool" id="pool-forms"></div>
+    <div class="sort-bins">
+      <div class="sort-bin" id="bin-spoken" data-bin="spoken" data-game="forms">
+        <h4>🎙️ Spoken Language</h4>
+        <div class="placed-words" id="pw-spoken"></div>
+      </div>
+      <div class="sort-bin" id="bin-written" data-bin="written" data-game="forms">
+        <h4>✍️ Written Language</h4>
+        <div class="placed-words" id="pw-written"></div>
+      </div>
+    </div>
+    <div class="sort-feedback" id="fb-forms"></div>
+  </div>
+</div>
+
+<!-- ===================== BRANCHES ===================== -->
+<div id="branches" class="section">
+  <div class="sec-title">🌿 <span>Branches of Linguistics</span></div>
+
+  <div class="card">
+    <h2>🌳 The Linguistics Family Tree</h2>
+    <p>Just like how at the Bay Front you have the main promenade and then different paths branching off, Linguistics has a main trunk — the scientific study of language — and many fascinating branches!</p>
+    <div class="bubble">
+      <div class="av" style="background:var(--sea);">🧒</div>
+      <div>
+        <div class="bname" style="color:#005580;">Shamar breaks it down...</div>
+        <div class="btext"><p>"Teacher Keimon, think of it like Downtown Basseterre! The main road is LINGUISTICS. Then you turn left for PHONETICS (sounds), go straight for MORPHOLOGY (word parts), turn right for SYNTAX (sentences), and the big side streets are SEMANTICS (meaning) and PRAGMATICS (context). Each area studies a different floor of the same building!"</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card sun">
+    <h2>🃏 The 6 Core Branches — Tap to Flip!</h2>
+    <p style="font-size:0.85rem;color:#888;margin-bottom:8px;">👇 Tap each card to reveal what each branch studies!</p>
+    <div class="flip-grid" id="branchFlips"></div>
+  </div>
+
+  <div class="card palm">
+    <h2>🔗 Interdisciplinary Branches</h2>
+    <table class="dtable">
+      <tr><th>Branch</th><th>Combines With</th><th>Studies...</th><th>Keimon's World</th></tr>
+      <tr><td>Sociolinguistics</td><td>Language + Society</td><td>How language varies by region, class, age</td><td>Why Kittitians say things differently than Jamaicans at Reggae Beach!</td></tr>
+      <tr><td>Psycholinguistics</td><td>Language + Mind</td><td>How we learn, process, and produce language</td><td>How Aeva learned to talk as a child at Teacher Keimon's classroom!</td></tr>
+      <tr><td>Historical Linguistics</td><td>Language + History</td><td>How languages change over time</td><td>How Sugar Cane workers' speech influenced Kittitian Creole!</td></tr>
+      <tr><td>Applied Linguistics</td><td>Language + Practice</td><td>Language teaching, translation, therapy</td><td>What Teacher Keimon does EVERY DAY — teaching English!</td></tr>
+    </table>
+    <div class="funfact">Applied Linguistics is the branch that made Teacher Keimon's career possible! Every lesson plan, every vocabulary activity, every reading circle — that's Applied Linguistics in action right there at CFBC! 🎓</div>
+  </div>
+</div>
+
+<!-- ===================== PHONETICS ===================== -->
+<div id="phonetics" class="section">
+  <div class="sec-title">🎙️ <span>Phonetics</span></div>
+
+  <div class="card">
+    <h2>🎙️ Phonetics — The Science of Speech Sounds</h2>
+    <p>Phonetics is the branch of linguistics that studies the <strong>production, transmission, and perception</strong> of human speech sounds. Think of it as the science behind what happens from the moment air leaves your lungs to the moment sound reaches Jillian's ears at the dinner table!</p>
+    <div class="hbox sea">
+      🎙️ <strong>Articulatory Phonetics</strong> — HOW sounds are produced (tongue, lips, vocal cords)<br>
+      🌊 <strong>Acoustic Phonetics</strong> — the PHYSICAL properties of sound waves (pitch, frequency)<br>
+      👂 <strong>Auditory Phonetics</strong> — HOW our ears and brain PERCEIVE sounds
+    </div>
+    <div class="funfact">Every time Oma Lu says "morning!" to the vendor at the East Bus Terminal, her brain, lungs, vocal cords, tongue, lips, and teeth are all working together in a perfectly coordinated split-second symphony! That's articulatory phonetics! 🎵</div>
+  </div>
+
+  <div class="card sun">
+    <h2>🔡 The IPA — International Phonetic Alphabet</h2>
+    <p>Because English spelling is WILD (think: "though," "through," "tough" — different sounds, similar spelling!), linguists use the IPA — a special alphabet where <strong>one symbol = one sound</strong>, always.</p>
+    <div class="hbox">
+      📌 Phonetic transcription uses <strong>square brackets [ ]</strong> for phonetic detail<br>
+      📌 Or <strong>slash marks / /</strong> for phonemic (broader) transcription<br>
+      📌 Found in dictionaries worldwide — that's how you know how to pronounce words!
+    </div>
+    <div class="eg">[ðɪs] = "this" | /iː/ = "see" | /ɑː/ = "car" | /ɔː/ = "law"</div>
+    <div class="bubble">
+      <div class="av" style="background:var(--mango);">🧒</div>
+      <div>
+        <div class="bname" style="color:#804000;">Blake explains IPA...</div>
+        <div class="btext"><p>"Teacher Keimon — say 'Frigate Bay' slowly. The 'F' sound is /f/. 'Bay' is /beɪ/. So 'Frigate Bay' in IPA is /ˈfrɪɡɪt beɪ/! The IPA lets ANYONE in the world know exactly how to say our beautiful beach name — no guessing!" 🏖️</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card sea">
+    <h2>🫁 How We Produce Sounds — The Speech Journey</h2>
+    <p>Sound production is a journey from lungs to listener! Here's what happens every time you speak:</p>
+    <div style="display:flex;flex-direction:column;gap:0;margin:14px 0;">
+      <div style="background:linear-gradient(135deg,var(--night),#034e6b);color:white;padding:16px;border-radius:14px 14px 0 0;font-weight:700;">
+        🫁 <strong>Step 1:</strong> Air from the <strong>lungs</strong> travels up the <strong>trachea</strong>
+      </div>
+      <div style="background:linear-gradient(135deg,#034e6b,var(--sea));color:white;padding:16px;font-weight:700;">
+        🗣️ <strong>Step 2:</strong> Air passes through the <strong>larynx (voice box)</strong> — vocal folds either vibrate (voiced) or stay open (voiceless)
+      </div>
+      <div style="background:linear-gradient(135deg,var(--sea),var(--sky));color:var(--night);padding:16px;font-weight:700;">
+        👅 <strong>Step 3:</strong> Air enters the <strong>vocal tract</strong> — tongue, lips, teeth, palate shape the air into specific sounds
+      </div>
+      <div style="background:var(--sky);color:var(--night);padding:16px;border-radius:0 0 14px 14px;font-weight:700;">
+        👂 <strong>Step 4:</strong> Sound travels through the air → reaches the listener's ears!
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE ARTICULATOR EXPLORER -->
+  <div class="card palm">
+    <h2>🗺️ Articulator Explorer — Tap to Learn!</h2>
+    <p>Articulators are the parts of your vocal tract that shape sounds. Tap each one to learn what it does!</p>
+    <div class="artic-wrap">
+      <div class="artic-grid" id="articGrid"></div>
+      <div id="articInfo">👆 Tap any articulator above to learn what it does!</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SOUNDS ===================== -->
+<div id="sounds" class="section">
+  <div class="sec-title">🔊 <span>Consonants & Vowels</span></div>
+
+  <div class="card">
+    <h2>🔊 Two Big Sound Classes</h2>
+    <p>Every sound in every human language is either a <strong>consonant</strong> (airflow is blocked/restricted) or a <strong>vowel</strong> (airflow is free, vocal folds vibrate). Think of consonants as the walls and vowels as the open spaces!</p>
+  </div>
+
+  <!-- IPA SOUND EXPLORER -->
+  <div class="card sea">
+    <h2>🎮 Sound Explorer — Tap Any Sound!</h2>
+    <p>Tap a sound symbol to learn its place of articulation, manner, and a St. Kitts example word!</p>
+    <div class="sound-grid" id="soundGrid"></div>
+    <div id="soundInfo">👆 Tap any sound above to explore it!</div>
+  </div>
+
+  <div class="card sun">
+    <h2>📍 Place of Articulation — Where in the Mouth?</h2>
+    <table class="dtable">
+      <tr><th>Place</th><th>What Touches What</th><th>Sounds</th><th>Example</th></tr>
+      <tr><td>Bilabial</td><td>Both lips together</td><td>/p/, /b/, /m/</td><td><strong>B</strong>ay Front, <strong>m</strong>ango</td></tr>
+      <tr><td>Labiodental</td><td>Lower lip + upper teeth</td><td>/f/, /v/</td><td><strong>F</strong>rigate Bay, <strong>f</strong>erry</td></tr>
+      <tr><td>Dental</td><td>Tongue tip + teeth</td><td>/θ/, /ð/</td><td><strong>th</strong>is, <strong>th</strong>ink</td></tr>
+      <tr><td>Alveolar</td><td>Tongue + ridge behind teeth</td><td>/t/, /d/, /s/, /n/</td><td><strong>T</strong>imothy Hill, <strong>s</strong>ugar</td></tr>
+      <tr><td>Palatal/Palato-alveolar</td><td>Tongue + roof of mouth</td><td>/ʃ/, /tʃ/, /ʒ/</td><td><strong>sh</strong>ore, <strong>ch</strong>air</td></tr>
+      <tr><td>Velar</td><td>Back of tongue + soft palate</td><td>/k/, /g/, /ŋ/</td><td><strong>c</strong>arnival, <strong>g</strong>ame</td></tr>
+      <tr><td>Glottal</td><td>At the vocal cords</td><td>/h/</td><td><strong>h</strong>ibiscus, <strong>h</strong>ill</td></tr>
+    </table>
+  </div>
+
+  <div class="card palm">
+    <h2>🌊 Manner of Articulation — How is Air Blocked?</h2>
+    <div class="flip-grid" id="mannerFlips"></div>
+  </div>
+
+  <div class="card coral">
+    <h2>🗣️ Vowels — The Open Sounds</h2>
+    <p>Vowels are produced with <strong>no blockage</strong> of airflow, and the vocal folds always vibrate. They're described by three features:</p>
+    <div class="hbox">
+      👅 <strong>Tongue position:</strong> Front / Central / Back<br>
+      📏 <strong>Tongue height:</strong> High (close) / Mid / Low (open)<br>
+      👄 <strong>Lip shape:</strong> Rounded / Spread / Neutral
+    </div>
+    <table class="dtable">
+      <tr><th>Category</th><th>Sounds</th><th>Examples</th></tr>
+      <tr><td>Short Vowels</td><td>/æ/ /e/ /ɪ/ /ɒ/ /ʌ/ /ʊ/ /ə/</td><td>cat, end, ink, ox, up, pull, about</td></tr>
+      <tr><td>Long Vowels</td><td>/ɑː/ /ɜː/ /ɔː/ /uː/ /iː/</td><td>car, earl, awe, ooze, eel</td></tr>
+      <tr><td>Monophthongs</td><td>Pure single vowel</td><td>/æ/ in "cat" — one steady sound</td></tr>
+      <tr><td>Diphthongs</td><td>Gliding between 2 vowels</td><td>/aɪ/ "sky", /eɪ/ "day", /ɔɪ/ "boy", /aʊ/ "town"</td></tr>
+    </table>
+    <div class="funfact">When Kerine says "Brimstone HILL" — the /ɪ/ in HILL is a SHORT vowel. When she says "Frigate BAY" — the /eɪ/ in BAY is a DIPHTHONG — her tongue glides from one position to another! 🏖️</div>
+  </div>
+
+  <div class="card night">
+    <h2>🎮 Sort It! — Voiced or Voiceless?</h2>
+    <p>Voiced sounds make your vocal folds VIBRATE. Voiceless sounds let air pass freely. Drag each sound into the correct bin!</p>
+    <div class="sort-pool" id="pool-voice"></div>
+    <div class="sort-bins">
+      <div class="sort-bin" id="bin-voiced" data-bin="voiced" data-game="voice">
+        <h4>🔊 Voiced<br><small>(vocal folds vibrate)</small></h4>
+        <div class="placed-words" id="pw-voiced"></div>
+      </div>
+      <div class="sort-bin" id="bin-voiceless" data-bin="voiceless" data-game="voice">
+        <h4>🤫 Voiceless<br><small>(air passes freely)</small></h4>
+        <div class="placed-words" id="pw-voiceless"></div>
+      </div>
+    </div>
+    <div class="sort-feedback" id="fb-voice"></div>
+  </div>
+</div>
+
+<!-- ===================== SUPRASEGMENTALS ===================== -->
+<div id="supraseg" class="section">
+  <div class="sec-title">🎵 <span>Stress, Pitch & Intonation</span></div>
+
+  <div class="card">
+    <h2>🎵 Suprasegmentals — Beyond Individual Sounds</h2>
+    <p><strong>Segments</strong> are individual sounds (consonants and vowels). <strong>Suprasegmentals</strong> are features that ride OVER sounds — stretching across syllables, words, or whole sentences. They carry emotion, rhythm, and meaning!</p>
+    <div class="hbox sea">
+      Think of it like music at Carnival — each note is a segment, but the MELODY, RHYTHM, and VOLUME across the whole song? That's the suprasegmentals! 🎶
+    </div>
+  </div>
+
+  <div class="card sun">
+    <h2>💪 Word Stress — Which Syllable Gets the PUNCH?</h2>
+    <p>Stress is the emphasis placed on specific syllables. English has <strong>lexical stress</strong> — the position isn't predictable, it's stored in our mental dictionary!</p>
+    <div class="funfact">The SAME word can be a noun OR a verb depending on which syllable is stressed! English is sneaky like that!</div>
+    <table class="dtable">
+      <tr><th>Word</th><th>As NOUN (stress 1st)</th><th>As VERB (stress 2nd)</th></tr>
+      <tr><td>contract</td><td>/ˈkɒn.trækt/ — "Sign the CONTRACT"</td><td>/kənˈtrækt/ — "I want to CONTRACT a lawyer"</td></tr>
+      <tr><td>increase</td><td>/ˈɪn.kriːs/ — "There's an INCREASE"</td><td>/ɪnˈkriːs/ — "Prices will INCREASE"</td></tr>
+      <tr><td>export</td><td>/ˈek.spɔːt/ — "Sugar EXPORTS"</td><td>/ɪkˈspɔːt/ — "We EXPORT sugar cane"</td></tr>
+      <tr><td>insult</td><td>/ˈɪn.sʌlt/ — "That was an INSULT"</td><td>/ɪnˈsʌlt/ — "Don't INSULT her!"</td></tr>
+    </table>
+    <div class="bubble">
+      <div class="av" style="background:var(--coral);">🧒</div>
+      <div>
+        <div class="bname" style="color:#8a0010;">Aviana at the Ferry Terminal...</div>
+        <div class="btext"><p>"I heard someone say 'We EXPORT sugar cane from St. Kitts' (verb — stress on second syllable) and then 'Sugar cane EXports are important' (noun — stress on first syllable). Same word, different stress, different meaning! Teacher Keimon, I heard it right there at the Bay Front!"</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card sea">
+    <h2>🎵 Pitch, Tone & Intonation</h2>
+    <table class="dtable">
+      <tr><th>Feature</th><th>What It Is</th><th>Example</th></tr>
+      <tr><td>🎵 Pitch</td><td>Highness/lowness of a sound — depends on how fast vocal folds vibrate</td><td>Higher pitch = faster vibration. Women's voices often higher pitch than men's</td></tr>
+      <tr><td>🎼 Tone</td><td>Pitch changes that CHANGE WORD MEANING (in tone languages)</td><td>Mandarin Chinese: same syllable, 4 different tones = 4 different words!</td></tr>
+      <tr><td>🎶 Intonation</td><td>Pitch movement across a whole phrase or sentence — the "melody" of speech</td><td>How your voice rises at the end of a question!</td></tr>
+    </table>
+    <div class="hbox sea">
+      🎶 <strong>Common English Intonation Patterns:</strong><br>
+      ⬇️ <strong>Falling:</strong> Statements & WH-questions → "She is coming↓" / "Where are you going↓"<br>
+      ⬆️ <strong>Rising:</strong> Yes/No questions → "Are you ready↑?" / "Is this Frigate Bay↑?"<br>
+      ↘️↗️ <strong>Fall-Rise:</strong> Uncertainty or politeness → "I like it..." (but maybe not sure!)
+    </div>
+    <div class="bubble">
+      <div class="av" style="background:var(--palm);">👵</div>
+      <div>
+        <div class="bname" style="color:#1a4a30;">Jillian (Mummy!) explains intonation...</div>
+        <div class="btext"><p>"Keimon baby — you KNOW intonation from home! When I say 'Keimon...' with a FALLING tone, I'm making a statement. When I say 'Keimon↑?' with a RISING tone, I'm asking where you are. And when I say 'Keimon↘↗...' — that's the fall-rise — I'm being politely doubtful about whatever you just told me!" 😂</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card palm">
+    <h2>🔠 Syllables — Chunks of Sound</h2>
+    <div class="hbox palm">
+      A <strong>syllable</strong> is a unit of sound that forms part of or an entire word. Every syllable has ONE vowel sound.<br><br>
+      🌴 <strong>Closed syllable:</strong> Ends in a consonant, short vowel — e.g. "pic" in /pɪk.tʃə/<br>
+      🌊 <strong>Open syllable:</strong> Ends in a vowel, long vowel — e.g. /miː/ "me", /zuː/ "zoo"<br><br>
+      📊 Count the syllables: <em>U·ni·verse</em> = 3 | <em>Tim·o·thy Hill</em> = 4 | <em>Car·ni·val</em> = 3
+    </div>
+    <div class="funfact">Try this at Reggae Beach — say "Brim-stone-Hill" slowly and clap for each syllable. THREE claps = THREE syllables! Every syllable has a vowel sound in the middle! 👏👏👏</div>
+  </div>
+</div>
+
+<!-- ===================== MORPHOLOGY ===================== -->
+<div id="morphology" class="section">
+  <div class="sec-title">🧩 <span>Morphology</span></div>
+
+  <div class="card">
+    <h2>🧩 Morphology — The Study of Word Building</h2>
+    <p>Morphology studies the <strong>internal structure of words</strong> and the rules for building them from smaller meaningful pieces. It's like understanding how Smurfs Barbeque is made — each ingredient (morpheme!) matters!</p>
+    <div class="bubble">
+      <div class="av" style="background:var(--mango);">🧒</div>
+      <div>
+        <div class="bname" style="color:#804000;">Geron at Downtown Basseterre...</div>
+        <div class="btext"><p>"Teacher Keimon — the word 'TEACHER' has two parts: TEACH (the action) + ER (the person who does it). So you are literally 'one who teaches'! And 'UNHAPPINESS' has THREE parts: UN (not) + HAPPY (the feeling) + NESS (the state of being). Morphology is like word architecture!"</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card sun">
+    <h2>🧱 Morphemes — The Building Blocks</h2>
+    <p>A <strong>morpheme</strong> is the smallest unit of meaning in a language. Words are built from morphemes!</p>
+    <div class="hbox">
+      <strong>1 morpheme:</strong> boy, desire, run<br>
+      <strong>2 morphemes:</strong> boy + ish, desire + able<br>
+      <strong>3 morphemes:</strong> boy + ish + ness, desire + able + ity<br>
+      <strong>4+ morphemes:</strong> un + gentle + man + li + ness, anti + dis + establish + ment + ari + an + ism!
+    </div>
+    <div class="flip-grid" id="morphTypeFlips"></div>
+  </div>
+
+  <!-- MORPHEME BUILDER GAME -->
+  <div class="card sea">
+    <h2>🎮 Build-A-Word! Click morphemes to build words</h2>
+    <p>Click each morpheme piece in order to build a word. Watch it appear above!</p>
+    <div class="morph-builder" id="morphGame"></div>
+  </div>
+
+  <div class="card palm">
+    <h2>📚 Derivational Morphology — Making New Words!</h2>
+    <p>Derivational morphemes change a word's meaning or word class. They're the creative ones!</p>
+    <table class="dtable">
+      <tr><th>Change</th><th>Morpheme Added</th><th>Example</th><th>St. Kitts Context</th></tr>
+      <tr><td>Adj → Noun</td><td>-ness, -ity, -ism, -dom</td><td>happy → happiness</td><td>The HAPPINESS at Carnival!</td></tr>
+      <tr><td>Verb → Noun</td><td>-er, -tion, -ance, -ion</td><td>teach → teacher</td><td>Teacher Keimon — the TEACHER!</td></tr>
+      <tr><td>Noun → Adj</td><td>-ish, -ous, -ful, -ic</td><td>health → healthy</td><td>HEALTHY sugar cane juice!</td></tr>
+      <tr><td>Adj → Verb</td><td>en-, -ize</td><td>large → enlarge</td><td>ENLARGE your vocabulary!</td></tr>
+      <tr><td>Verb → Adj</td><td>-able, -ive, -ory</td><td>read → readable</td><td>A READABLE sign at Brimstone Hill!</td></tr>
+    </table>
+  </div>
+
+  <div class="card coral">
+    <h2>🔬 Other Morphological Processes</h2>
+    <table class="dtable">
+      <tr><th>Process</th><th>What Happens</th><th>Examples</th></tr>
+      <tr><td>🏗️ Compounding</td><td>Two+ free morphemes combine into one word</td><td>tooth+brush=toothbrush, foot+ball=football, class+room=classroom</td></tr>
+      <tr><td>🔄 Reduplication</td><td>A word (or part) is repeated</td><td>bye-bye, night-night, wishy-washy, tick-tock</td></tr>
+      <tr><td>🍹 Blending</td><td>Parts of two words are merged</td><td>brunch (breakfast+lunch), smog (smoke+fog), Brexit (British+exit)</td></tr>
+    </table>
+    <div class="funfact">During Sugar Mas, you hear REDUPLICATION everywhere — "nice-nice," "cold-cold," "big-big." That's a morphological process alive and well in Kittitian speech! Caribbean languages love reduplication for emphasis! 🎊</div>
+
+    <!-- SORT: Inflectional vs Derivational -->
+    <div style="margin-top:20px;">
+      <h2 style="font-family:'Righteous',cursive;font-size:1.2rem;margin-bottom:10px;">🎮 Sort It! — Inflectional or Derivational?</h2>
+      <p style="font-size:0.9rem;margin-bottom:10px;">Inflectional = grammatical marker only (doesn't change word class). Derivational = changes meaning or class!</p>
+      <div class="sort-pool" id="pool-morph"></div>
+      <div class="sort-bins">
+        <div class="sort-bin" id="bin-inflect" data-bin="inflect" data-game="morph">
+          <h4>📌 Inflectional<br><small>(grammar only)</small></h4>
+          <div class="placed-words" id="pw-inflect"></div>
+        </div>
+        <div class="sort-bin" id="bin-derivat" data-bin="derivat" data-game="morph">
+          <h4>🔄 Derivational<br><small>(changes class/meaning)</small></h4>
+          <div class="placed-words" id="pw-derivat"></div>
+        </div>
+      </div>
+      <div class="sort-feedback" id="fb-morph"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== QUIZ ===================== -->
+<div id="quiz" class="section">
+  <div class="quiz-wrap">
+    <div class="quiz-h">🎯 Teacher Keimon's Linguistics Quiz!</div>
+    <div class="quiz-sub">36 questions — from The Square to Brimstone Hill, you've got this! 💛</div>
+    <div class="prog-wrap"><div class="prog-fill" id="progBar" style="width:0%"></div></div>
+
+    <!-- Q1 -->
+    <div class="qb" id="qb1"><div class="qnum">Q1 of 36 — Multiple Choice</div>
+    <div class="qtext">Linguistics is described as "scientific" because it relies on ___?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,1,'w')">Rules from old grammar textbooks</button>
+      <button class="mco" onclick="mc(this,1,'c')">Observation, data collection, and analysis of real language use</button>
+      <button class="mco" onclick="mc(this,1,'w')">How teachers believe language should be used</button>
+      <button class="mco" onclick="mc(this,1,'w')">The opinions of native speakers only</button>
+    </div><div class="qfb" id="fb1"></div></div>
+
+    <!-- Q2 -->
+    <div class="qb" id="qb2"><div class="qnum">Q2 of 36 — True or False</div>
+    <div class="qtext">Noam Chomsky proposed that all humans are born with an innate Universal Grammar — a built-in blueprint for language acquisition.</div>
+    <div class="tf-opts">
+      <button class="tfo tc" onclick="tf(this,2,true)">✅ TRUE</button>
+      <button class="tfo fc" onclick="tf(this,2,false)">❌ FALSE</button>
+    </div><div class="qfb" id="fb2"></div></div>
+
+    <!-- Q3 -->
+    <div class="qb" id="qb3"><div class="qnum">Q3 of 36 — Multiple Choice</div>
+    <div class="qtext">Jillian says "Ooh, isn't the sunset beautiful at Timothy Hill!" — which function of language is this primarily?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,3,'w')">Metalingual function</button>
+      <button class="mco" onclick="mc(this,3,'w')">Referential function</button>
+      <button class="mco" onclick="mc(this,3,'c')">Emotive/expressive function</button>
+      <button class="mco" onclick="mc(this,3,'w')">Conative/directive function</button>
+    </div><div class="qfb" id="fb3"></div></div>
+
+    <!-- Q4 -->
+    <div class="qb" id="qb4"><div class="qnum">Q4 of 36 — True or False</div>
+    <div class="qtext">There is a natural, logical connection between the word "sun" and the actual sun — the sounds of the word reflect what it represents.</div>
+    <div class="tf-opts">
+      <button class="tfo tc" onclick="tf(this,4,false)">✅ TRUE</button>
+      <button class="tfo fc" onclick="tf(this,4,true)">❌ FALSE</button>
+    </div><div class="qfb" id="fb4"></div></div>
+
+    <!-- Q5 -->
+    <div class="qb" id="qb5"><div class="qnum">Q5 of 36 — Multiple Choice</div>
+    <div class="qtext">Kerine texts her sister: "Hi! How are you? Enjoying the weather at Friars Bay?" This is primarily which function of language?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,5,'w')">Referential</button>
+      <button class="mco" onclick="mc(this,5,'c')">Phatic</button>
+      <button class="mco" onclick="mc(this,5,'w')">Metalingual</button>
+      <button class="mco" onclick="mc(this,5,'w')">Poetic</button>
+    </div><div class="qfb" id="fb5"></div></div>
+
+    <!-- Q6 -->
+    <div class="qb" id="qb6"><div class="qnum">Q6 of 36 — Multiple Choice</div>
+    <div class="qtext">The branch of linguistics that studies how language varies across different regions and social groups (like why Kittitians speak differently from Jamaicans) is called ___?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,6,'w')">Psycholinguistics</button>
+      <button class="mco" onclick="mc(this,6,'w')">Applied linguistics</button>
+      <button class="mco" onclick="mc(this,6,'c')">Sociolinguistics</button>
+      <button class="mco" onclick="mc(this,6,'w')">Historical linguistics</button>
+    </div><div class="qfb" id="fb6"></div></div>
+
+    <!-- Q7 -->
+    <div class="qb" id="qb7"><div class="qnum">Q7 of 36 — True or False</div>
+    <div class="qtext">Semantics is the branch that studies how words are combined to form grammatical sentences.</div>
+    <div class="tf-opts">
+      <button class="tfo tc" onclick="tf(this,7,false)">✅ TRUE</button>
+      <button class="tfo fc" onclick="tf(this,7,true)">❌ FALSE</button>
+    </div><div class="qfb" id="fb7"></div></div>
+
+    <!-- Q8 Matching -->
+    <div class="qb" id="qb8"><div class="qnum">Q8 of 36 — Matching</div>
+    <div class="qtext">Match each linguistics branch to what it studies!</div>
+    <div class="match-wrap">
+      <div class="match-col"><h4>Branch</h4>
+        <div class="mi left-item" data-p="b1" onclick="doMatch(this)">Phonetics</div>
+        <div class="mi left-item" data-p="b2" onclick="doMatch(this)">Morphology</div>
+        <div class="mi left-item" data-p="b3" onclick="doMatch(this)">Pragmatics</div>
+        <div class="mi left-item" data-p="b4" onclick="doMatch(this)">Syntax</div>
+      </div>
+      <div class="match-col"><h4>Studies...</h4>
+        <div class="mi right-item" data-p="b2" onclick="doMatch(this)">Internal structure of words</div>
+        <div class="mi right-item" data-p="b4" onclick="doMatch(this)">How words combine into sentences</div>
+        <div class="mi right-item" data-p="b1" onclick="doMatch(this)">Production of speech sounds</div>
+        <div class="mi right-item" data-p="b3" onclick="doMatch(this)">Language use in social context</div>
+      </div>
+    </div><div class="qfb" id="fb8"></div></div>
+
+    <!-- Q9 -->
+    <div class="qb" id="qb9"><div class="qnum">Q9 of 36 — Multiple Choice</div>
+    <div class="qtext">The IPA transcription [ðɪs] represents which English word?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,9,'w')">these</button>
+      <button class="mco" onclick="mc(this,9,'c')">this</button>
+      <button class="mco" onclick="mc(this,9,'w')">those</button>
+      <button class="mco" onclick="mc(this,9,'w')">thus</button>
+    </div><div class="qfb" id="fb9"></div></div>
+
+    <!-- Q10 -->
+    <div class="qb" id="qb10"><div class="qnum">Q10 of 36 — True or False</div>
+    <div class="qtext">Articulatory phonetics studies how speech sounds are perceived by the ear and brain.</div>
+    <div class="tf-opts">
+      <button class="tfo tc" onclick="tf(this,10,false)">✅ TRUE</button>
+      <button class="tfo fc" onclick="tf(this,10,true)">❌ FALSE</button>
+    </div><div class="qfb" id="fb10"></div></div>
+
+    <!-- Q11 -->
+    <div class="qb" id="qb11"><div class="qnum">Q11 of 36 — Multiple Choice</div>
+    <div class="qtext">When making the sound /p/ as in "Basseterre" — both LIPS come together. What place of articulation is this?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,11,'w')">Labiodental</button>
+      <button class="mco" onclick="mc(this,11,'c')">Bilabial</button>
+      <button class="mco" onclick="mc(this,11,'w')">Alveolar</button>
+      <button class="mco" onclick="mc(this,11,'w')">Velar</button>
+    </div><div class="qfb" id="fb11"></div></div>
+
+    <!-- Q12 -->
+    <div class="qb" id="qb12"><div class="qnum">Q12 of 36 — Multiple Choice</div>
+    <div class="qtext">Sounds like /f/ and /s/ are made by forcing air through a narrow gap, creating a hissing friction. What MANNER of articulation is this?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,12,'w')">Stop/Plosive</button>
+      <button class="mco" onclick="mc(this,12,'c')">Fricative</button>
+      <button class="mco" onclick="mc(this,12,'w')">Affricate</button>
+      <button class="mco" onclick="mc(this,12,'w')">Nasal</button>
+    </div><div class="qfb" id="fb12"></div></div>
+
+    <!-- Q13 -->
+    <div class="qb" id="qb13"><div class="qnum">Q13 of 36 — True or False</div>
+    <div class="qtext">Vowels are produced with a complete blockage of airflow in the vocal tract.</div>
+    <div class="tf-opts">
+      <button class="tfo tc" onclick="tf(this,13,false)">✅ TRUE</button>
+      <button class="tfo fc" onclick="tf(this,13,true)">❌ FALSE</button>
+    </div><div class="qfb" id="fb13"></div></div>
+
+    <!-- Q14 -->
+    <div class="qb" id="qb14"><div class="qnum">Q14 of 36 — Multiple Choice</div>
+    <div class="qtext">The /eɪ/ sound in "Bay" (as in Frigate Bay!) is an example of what type of vowel?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,14,'w')">Short monophthong</button>
+      <button class="mco" onclick="mc(this,14,'w')">Long monophthong</button>
+      <button class="mco" onclick="mc(this,14,'c')">Diphthong</button>
+      <button class="mco" onclick="mc(this,14,'w')">Consonant</button>
+    </div><div class="qfb" id="fb14"></div></div>
+
+    <!-- Q15 Matching -->
+    <div class="qb" id="qb15"><div class="qnum">Q15 of 36 — Matching</div>
+    <div class="qtext">Match each glottal state to what happens with the vocal folds!</div>
+    <div class="match-wrap">
+      <div class="match-col"><h4>Glottal State</h4>
+        <div class="mi left-item" data-p="g1" onclick="doMatch(this)">Open Glottis</div>
+        <div class="mi left-item" data-p="g2" onclick="doMatch(this)">Vibrating Glottis</div>
+        <div class="mi left-item" data-p="g3" onclick="doMatch(this)">Narrowed Glottis</div>
+      </div>
+      <div class="match-col"><h4>Result</h4>
+        <div class="mi right-item" data-p="g2" onclick="doMatch(this)">Voiced sounds — vowels and voiced consonants</div>
+        <div class="mi right-item" data-p="g3" onclick="doMatch(this)">Whisper/breathy turbulent sound</div>
+        <div class="mi right-item" data-p="g1" onclick="doMatch(this)">Voiceless sounds like /s/ or /f/</div>
+      </div>
+    </div><div class="qfb" id="fb15"></div></div>
+
+    <!-- Q16 -->
+    <div class="qb" id="qb16"><div class="qnum">Q16 of 36 — Multiple Choice</div>
+    <div class="qtext">Suprasegmentals are features that operate ABOVE individual sound segments. Which of these is a suprasegmental feature?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,16,'w')">The /p/ sound in "palm"</button>
+      <button class="mco" onclick="mc(this,16,'c')">Intonation (the rise and fall of voice)</button>
+      <button class="mco" onclick="mc(this,16,'w')">The vowel /æ/ in "cat"</button>
+      <button class="mco" onclick="mc(this,16,'w')">The /m/ in "mango"</button>
+    </div><div class="qfb" id="fb16"></div></div>
+
+    <!-- Q17 -->
+    <div class="qb" id="qb17"><div class="qnum">Q17 of 36 — True or False</div>
+    <div class="qtext">In English, stress position is completely predictable — every word has stress on the first syllable.</div>
+    <div class="tf-opts">
+      <button class="tfo tc" onclick="tf(this,17,false)">✅ TRUE</button>
+      <button class="tfo fc" onclick="tf(this,17,true)">❌ FALSE</button>
+    </div><div class="qfb" id="fb17"></div></div>
+
+    <!-- Q18 -->
+    <div class="qb" id="qb18"><div class="qnum">Q18 of 36 — Multiple Choice</div>
+    <div class="qtext">Jillian ends a sentence with a rising intonation: "You went to Reggae Beach↑?" What type of sentence is this most likely?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,18,'w')">A statement</button>
+      <button class="mco" onclick="mc(this,18,'c')">A yes/no question</button>
+      <button class="mco" onclick="mc(this,18,'w')">A command</button>
+      <button class="mco" onclick="mc(this,18,'w')">A WH-question</button>
+    </div><div class="qfb" id="fb18"></div></div>
+
+    <!-- Q19 fill -->
+    <div class="qb" id="qb19"><div class="qnum">Q19 of 36 — Fill in the Blank</div>
+    <div class="qtext">Complete with the correct terms:</div>
+    <div style="line-height:2.8;font-size:0.96rem;font-weight:600;">
+      "INcrease" (noun) vs "inCREASE" (verb) — this shows that English has
+      <select class="fill-sel" id="f19a" onchange="fill19()">
+        <option value="">— choose —</option>
+        <option value="w">fixed stress (always first syllable)</option>
+        <option value="c">lexical stress (stored in the mental dictionary)</option>
+        <option value="w">no stress system at all</option>
+      </select>
+      and that stress can signal
+      <select class="fill-sel" id="f19b" onchange="fill19()">
+        <option value="">— choose —</option>
+        <option value="w">only how loud to speak</option>
+        <option value="c">grammatical category (noun vs verb)</option>
+        <option value="w">only the speaker's emotion</option>
+      </select>.
+    </div><div class="qfb" id="fb19"></div></div>
+
+    <!-- Q20 -->
+    <div class="qb" id="qb20"><div class="qnum">Q20 of 36 — Multiple Choice</div>
+    <div class="qtext">The word "Brimstone" has how many syllables?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,20,'w')">One</button>
+      <button class="mco" onclick="mc(this,20,'c')">Two</button>
+      <button class="mco" onclick="mc(this,20,'w')">Three</button>
+      <button class="mco" onclick="mc(this,20,'w')">Four</button>
+    </div><div class="qfb" id="fb20"></div></div>
+
+    <!-- Q21 -->
+    <div class="qb" id="qb21"><div class="qnum">Q21 of 36 — True or False</div>
+    <div class="qtext">A morpheme is the smallest unit of MEANING in a language — it cannot be broken into smaller meaningful parts.</div>
+    <div class="tf-opts">
+      <button class="tfo tc" onclick="tf(this,21,true)">✅ TRUE</button>
+      <button class="tfo fc" onclick="tf(this,21,false)">❌ FALSE</button>
+    </div><div class="qfb" id="fb21"></div></div>
+
+    <!-- Q22 -->
+    <div class="qb" id="qb22"><div class="qnum">Q22 of 36 — Multiple Choice</div>
+    <div class="qtext">The word "teacher" has how many morphemes, and what are they?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,22,'w')">One morpheme: "teacher" as a whole</button>
+      <button class="mco" onclick="mc(this,22,'c')">Two morphemes: "teach" (free) + "-er" (bound)</button>
+      <button class="mco" onclick="mc(this,22,'w')">Three morphemes: "teach" + "e" + "r"</button>
+      <button class="mco" onclick="mc(this,22,'w')">No morphemes — it's a simple word</button>
+    </div><div class="qfb" id="fb22"></div></div>
+
+    <!-- Q23 -->
+    <div class="qb" id="qb23"><div class="qnum">Q23 of 36 — True or False</div>
+    <div class="qtext">A FREE morpheme can stand alone as an independent word (e.g. "school", "boy", "teach").</div>
+    <div class="tf-opts">
+      <button class="tfo tc" onclick="tf(this,23,true)">✅ TRUE</button>
+      <button class="tfo fc" onclick="tf(this,23,false)">❌ FALSE</button>
+    </div><div class="qfb" id="fb23"></div></div>
+
+    <!-- Q24 -->
+    <div class="qb" id="qb24"><div class="qnum">Q24 of 36 — Multiple Choice</div>
+    <div class="qtext">The suffix "-ed" in "walked" is an inflectional morpheme. What grammatical role does it mark?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,24,'w')">Plural number</button>
+      <button class="mco" onclick="mc(this,24,'w')">Comparative adjective</button>
+      <button class="mco" onclick="mc(this,24,'c')">Past tense</button>
+      <button class="mco" onclick="mc(this,24,'w')">Third person singular</button>
+    </div><div class="qfb" id="fb24"></div></div>
+
+    <!-- Q25 Matching -->
+    <div class="qb" id="qb25"><div class="qnum">Q25 of 36 — Matching</div>
+    <div class="qtext">Match each morphological process to its example!</div>
+    <div class="match-wrap">
+      <div class="match-col"><h4>Process</h4>
+        <div class="mi left-item" data-p="mp1" onclick="doMatch(this)">Compounding</div>
+        <div class="mi left-item" data-p="mp2" onclick="doMatch(this)">Reduplication</div>
+        <div class="mi left-item" data-p="mp3" onclick="doMatch(this)">Blending</div>
+        <div class="mi left-item" data-p="mp4" onclick="doMatch(this)">Derivation</div>
+      </div>
+      <div class="match-col"><h4>Example</h4>
+        <div class="mi right-item" data-p="mp3" onclick="doMatch(this)">brunch (breakfast+lunch)</div>
+        <div class="mi right-item" data-p="mp1" onclick="doMatch(this)">classroom (class+room)</div>
+        <div class="mi right-item" data-p="mp4" onclick="doMatch(this)">quick → quickly (-ly added)</div>
+        <div class="mi right-item" data-p="mp2" onclick="doMatch(this)">bye-bye, night-night</div>
+      </div>
+    </div><div class="qfb" id="fb25"></div></div>
+
+    <!-- Q26 -->
+    <div class="qb" id="qb26"><div class="qnum">Q26 of 36 — Multiple Choice</div>
+    <div class="qtext">In "unhappiness" — which analysis is CORRECT?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,26,'w')">1 morpheme: "unhappiness"</button>
+      <button class="mco" onclick="mc(this,26,'w')">2 morphemes: "un" + "happiness"</button>
+      <button class="mco" onclick="mc(this,26,'c')">3 morphemes: "un" + "happy" + "ness"</button>
+      <button class="mco" onclick="mc(this,26,'w')">4 morphemes: "un" + "hap" + "pi" + "ness"</button>
+    </div><div class="qfb" id="fb26"></div></div>
+
+    <!-- Q27 -->
+    <div class="qb" id="qb27"><div class="qnum">Q27 of 36 — True or False</div>
+    <div class="qtext">A BOUND morpheme like "-ment" or "-ness" can stand alone as an independent word without being attached to a root.</div>
+    <div class="tf-opts">
+      <button class="tfo tc" onclick="tf(this,27,false)">✅ TRUE</button>
+      <button class="tfo fc" onclick="tf(this,27,true)">❌ FALSE</button>
+    </div><div class="qfb" id="fb27"></div></div>
+
+    <!-- Q28 -->
+    <div class="qb" id="qb28"><div class="qnum">Q28 of 36 — Multiple Choice</div>
+    <div class="qtext">Derivational morphemes differ from inflectional morphemes because derivational ones ___?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,28,'c')">Change the word's meaning or word class (creating a new word)</button>
+      <button class="mco" onclick="mc(this,28,'w')">Only mark grammatical roles like tense or plural</button>
+      <button class="mco" onclick="mc(this,28,'w')">Only appear at the end of words</button>
+      <button class="mco" onclick="mc(this,28,'w')">Are always prefixes, never suffixes</button>
+    </div><div class="qfb" id="fb28"></div></div>
+
+    <!-- Q29 -->
+    <div class="qb" id="qb29"><div class="qnum">Q29 of 36 — Multiple Choice</div>
+    <div class="qtext">The language design feature that allows speakers to produce and understand an unlimited number of NEW sentences is called ___?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,29,'w')">Displacement</button>
+      <button class="mco" onclick="mc(this,29,'w')">Arbitrariness</button>
+      <button class="mco" onclick="mc(this,29,'c')">Productivity (Creativity)</button>
+      <button class="mco" onclick="mc(this,29,'w')">Cultural Transmission</button>
+    </div><div class="qfb" id="fb29"></div></div>
+
+    <!-- Q30 -->
+    <div class="qb" id="qb30"><div class="qnum">Q30 of 36 — True or False</div>
+    <div class="qtext">The design feature "Displacement" means language can be used to discuss things NOT present in the current time or place — like talking about last Christmas at Friars Bay.</div>
+    <div class="tf-opts">
+      <button class="tfo tc" onclick="tf(this,30,true)">✅ TRUE</button>
+      <button class="tfo fc" onclick="tf(this,30,false)">❌ FALSE</button>
+    </div><div class="qfb" id="fb30"></div></div>
+
+    <!-- Q31 fill -->
+    <div class="qb" id="qb31"><div class="qnum">Q31 of 36 — Fill in the Blank</div>
+    <div class="qtext">Complete the sentence:</div>
+    <div style="line-height:2.8;font-size:0.96rem;font-weight:600;">
+      Languages that are in the same language FAMILY share a common
+      <select class="fill-sel" id="f31a" onchange="fill31()">
+        <option value="">— choose —</option>
+        <option value="w">dictionary</option>
+        <option value="c">ancestor (proto-language)</option>
+        <option value="w">writing system</option>
+      </select>
+      and similarities in sound systems, word formation, and
+      <select class="fill-sel" id="f31b" onchange="fill31()">
+        <option value="">— choose —</option>
+        <option value="c">sentence structure (syntax)</option>
+        <option value="w">only vocabulary</option>
+        <option value="w">number of speakers</option>
+      </select>.
+    </div><div class="qfb" id="fb31"></div></div>
+
+    <!-- Q32 -->
+    <div class="qb" id="qb32"><div class="qnum">Q32 of 36 — Multiple Choice</div>
+    <div class="qtext">The nasal sound /m/ is produced by ___?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,32,'w')">Raising the velum so air goes only through the mouth</button>
+      <button class="mco" onclick="mc(this,32,'c')">Lowering the velum so air passes through the nasal cavity, lips together</button>
+      <button class="mco" onclick="mc(this,32,'w')">Tongue touching the alveolar ridge</button>
+      <button class="mco" onclick="mc(this,32,'w')">Air friction between lower lip and upper teeth</button>
+    </div><div class="qfb" id="fb32"></div></div>
+
+    <!-- Q33 -->
+    <div class="qb" id="qb33"><div class="qnum">Q33 of 36 — Multiple Choice</div>
+    <div class="qtext">At the East Bus Terminal, Oma Lu says "Big-big crowd today!" — repeating "big" for emphasis. This morphological process is called ___?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,33,'w')">Blending</button>
+      <button class="mco" onclick="mc(this,33,'w')">Compounding</button>
+      <button class="mco" onclick="mc(this,33,'c')">Reduplication</button>
+      <button class="mco" onclick="mc(this,33,'w')">Derivation</button>
+    </div><div class="qfb" id="fb33"></div></div>
+
+    <!-- Q34 Matching -->
+    <div class="qb" id="qb34"><div class="qnum">Q34 of 36 — Matching</div>
+    <div class="qtext">Match each language design feature to its definition!</div>
+    <div class="match-wrap">
+      <div class="match-col"><h4>Feature</h4>
+        <div class="mi left-item" data-p="df1" onclick="doMatch(this)">Arbitrariness</div>
+        <div class="mi left-item" data-p="df2" onclick="doMatch(this)">Duality of Patterning</div>
+        <div class="mi left-item" data-p="df3" onclick="doMatch(this)">Cultural Transmission</div>
+        <div class="mi left-item" data-p="df4" onclick="doMatch(this)">Displacement</div>
+      </div>
+      <div class="match-col"><h4>Definition</h4>
+        <div class="mi right-item" data-p="df3" onclick="doMatch(this)">Language is learned socially, not inherited genetically</div>
+        <div class="mi right-item" data-p="df1" onclick="doMatch(this)">No natural link between a word's sound and its meaning</div>
+        <div class="mi right-item" data-p="df4" onclick="doMatch(this)">Can discuss things not present in time or space</div>
+        <div class="mi right-item" data-p="df2" onclick="doMatch(this)">Meaningless sounds combine to form meaningful words</div>
+      </div>
+    </div><div class="qfb" id="fb34"></div></div>
+
+    <!-- Q35 -->
+    <div class="qb" id="qb35"><div class="qnum">Q35 of 36 — True or False</div>
+    <div class="qtext">Auditory phonetics studies how speech sounds are PRODUCED by the human vocal organs.</div>
+    <div class="tf-opts">
+      <button class="tfo tc" onclick="tf(this,35,false)">✅ TRUE</button>
+      <button class="tfo fc" onclick="tf(this,35,true)">❌ FALSE</button>
+    </div><div class="qfb" id="fb35"></div></div>
+
+    <!-- Q36 -->
+    <div class="qb" id="qb36"><div class="qnum">Q36 of 36 — Multiple Choice</div>
+    <div class="qtext">The stop/plosive /tʃ/ (as in "chair" or "Carnival") involves what two sounds combined?</div>
+    <div class="mc-opts">
+      <button class="mco" onclick="mc(this,36,'w')">A fricative followed by a stop</button>
+      <button class="mco" onclick="mc(this,36,'c')">A stop followed immediately by a fricative (affricate)</button>
+      <button class="mco" onclick="mc(this,36,'w')">Two nasal sounds</button>
+      <button class="mco" onclick="mc(this,36,'w')">A glide followed by a vowel</button>
+    </div><div class="qfb" id="fb36"></div></div>
+
+    <button class="sub-btn" onclick="submitQ()">🎉 See My Results!</button>
+  </div>
+
+  <div class="score-board" id="scoreBoard">
+    <div style="font-size:3rem;">🌴</div>
+    <h2>Quiz Complete!</h2>
+    <div class="score-num" id="scoreNum">--</div>
+    <div style="font-size:0.9rem;opacity:0.75;">out of 36</div>
+    <div class="score-msg" id="scoreMsg">--</div>
+    <button class="retry-btn" onclick="retryQ()">🔄 Try Again!</button>
+  </div>
+</div>
+
+<script>
+// ===== HERO STARS =====
+(function(){
+  const w=document.getElementById('heroStars');
+  for(let i=0;i<35;i++){
+    const s=document.createElement('div');s.className='star';
+    const sz=1+Math.random()*3;
+    s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;
+      top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;
+      animation-duration:${1.5+Math.random()*2}s;`;
+    w.appendChild(s);
+  }
+})();
+
+// ===== NAV =====
+function show(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ===== FLIP CARDS BUILDER =====
+function buildFlips(id,data){
+  const g=document.getElementById(id);if(!g)return;
+  data.forEach(d=>{
+    const c=document.createElement('div');c.className='flip-card';
+    c.innerHTML=`<div class="flip-inner">
+      <div class="flip-front"><span class="fi">${d.icon}</span>${d.front}</div>
+      <div class="flip-back">${d.back.replace(/\n/g,'<br>')}</div>
+    </div>`;
+    c.onclick=function(){this.classList.toggle('flipped');};
+    g.appendChild(c);
+  });
+}
+
+// Language definition flip cards
+buildFlips('langDefFlips',[
+  {icon:'🧑‍🔬',front:'Sapir (1921)',back:'Language is a purely human, non-instinctive method of communicating ideas, emotions, and desires using voluntarily produced symbols.'},
+  {icon:'🧠',front:'Chomsky (1965)',back:'A set of sentences, finite in length, constructed from a finite set of elements — emphasizing its rule-governed, creative nature.'},
+  {icon:'🤝',front:'Hockett (1958)',back:'A system of arbitrary vocal symbols by means of which a social group cooperates.'},
+  {icon:'💬',front:'Halliday (1978)',back:'A resource for making meaning — highlighting language\'s functional and social dimensions.'},
+]);
+
+// Function flip cards
+buildFlips('funcFlips',[
+  {icon:'📰',front:'Referential',back:'Conveys objective facts & information\nE.g. "The sun sets behind Brimstone Hill"\nFocus: content/truth value'},
+  {icon:'😍',front:'Emotive',back:'Expresses feelings/attitudes\nE.g. "Wow, isn\'t Sugar Mas beautiful!"\nOma Lu at Carnival: pure emotive!'},
+  {icon:'👉',front:'Conative',back:'Influences behaviour\nE.g. Commands, requests, warnings\n"Come to Friars Bay NOW!"'},
+  {icon:'👋',front:'Phatic',back:'Social bonding — small talk\nE.g. "Hi! How\'s the weather?"\nMorning greetings at the bus terminal!'},
+  {icon:'🎨',front:'Poetic',back:'Focus on the form of the message\nE.g. poetry, slogans, wordplay\nThe beauty of how it\'s said!'},
+  {icon:'📚',front:'Metalingual',back:'Language talking about itself\nE.g. Defining words, explaining grammar\n"What does \'diphthong\' mean?"'},
+]);
+
+// Branch flip cards
+buildFlips('branchFlips',[
+  {icon:'🎙️',front:'Phonetics',back:'Physical study of speech sounds: production, transmission & perception\nE.g. How /p/ in "palm" is made!'},
+  {icon:'🎵',front:'Phonology',back:'Sound systems in the mind — phonemes that distinguish meaning\nE.g. /p/ vs /b/ changes meaning: "pit" vs "bit"'},
+  {icon:'🧩',front:'Morphology',back:'Internal structure of words & how they\'re built from morphemes\nE.g. teach + er = teacher'},
+  {icon:'🔀',front:'Syntax',back:'How words combine into grammatical phrases & sentences\nE.g. "The dog bit the man" vs "The man bit the dog"'},
+  {icon:'💡',front:'Semantics',back:'Study of meaning — lexical and grammatical\nE.g. What does "Carnival" MEAN?'},
+  {icon:'💬',front:'Pragmatics',back:'Language use in context — what speakers actually mean\nE.g. "Can you pass the salt?" = not just a yes/no question!'},
+]);
+
+// Manner of articulation flip cards
+buildFlips('mannerFlips',[
+  {icon:'💥',front:'Stops / Plosives',back:'Complete block of airflow, then release\n/p/, /b/, /t/, /d/, /k/, /g/\nE.g. "Basseterre", "dock"'},
+  {icon:'🌬️',front:'Fricatives',back:'Narrow gap causes friction/hissing\n/f/, /s/, /v/, /z/, /θ/, /ʃ/\nE.g. "Frigate", "shore"'},
+  {icon:'⚡',front:'Affricates',back:'Stop + fricative combined\n/tʃ/ as in "chair"\n/dʒ/ as in "jump"\nE.g. "Carnival chair"'},
+  {icon:'👃',front:'Nasals',back:'Air flows through nasal cavity\n/m/, /n/, /ŋ/\nE.g. "mango", "nine", "singing"'},
+  {icon:'🌊',front:'Liquids / Approximants',back:'Fluid air, slight obstruction\n/l/, /r/\nE.g. "Reggae", "lovely"'},
+  {icon:'🤸',front:'Glides / Semi-vowels',back:'Minimal obstruction, vowel-like\n/w/, /j/\nE.g. "west", "yes"'},
+]);
+
+// Morpheme type flip cards
+buildFlips('morphTypeFlips',[
+  {icon:'🟢',front:'Free Morpheme',back:'Stands ALONE as a word\nE.g. school, boy, teach, run\nIt\'s the ROOT — the core meaning-carrier'},
+  {icon:'🔴',front:'Bound Morpheme',back:'Cannot stand alone — must attach to a root\nE.g. -ment, -ness, -ing, un-, re-\nAlways attached!'},
+  {icon:'📌',front:'Inflectional Bound',back:'Grammatical marker only — doesn\'t change word class\n-s (plural), -ed (past), -ing (continuous)\n-er/-est (comparison)'},
+  {icon:'🔄',front:'Derivational Bound',back:'Changes meaning OR word class\nkind + -ness = kindness (Adj→Noun)\nquick + -ly = quickly (Adj→Adv)\nCreates NEW words!'},
+]);
+
+// ===== ARTICULATOR EXPLORER =====
+const articData=[
+  {name:'Lips',emoji:'👄',info:'Active articulator — come together for bilabial sounds (/p/, /b/, /m/) or shape vowels (rounded, spread, neutral). Try saying "pop" and feel your lips!'},
+  {name:'Teeth',emoji:'🦷',info:'Passive articulator — used in dental sounds. The tongue tip touches the teeth for /θ/ (think) and /ð/ (this). Also used with lower lip for /f/ and /v/ (labiodental)!'},
+  {name:'Tongue',emoji:'👅',info:'The MOST important articulator! The tongue tip, blade, body, and back all make different sounds. Tip touches alveolar ridge for /t/, /d/, /s/. Back touches velum for /k/, /g/.'},
+  {name:'Alveolar Ridge',emoji:'🏔️',info:'The small bony ridge just behind your upper teeth — passive articulator. Tongue tip touches here for /t/, /d/, /s/, /z/, /n/, /l/. Run your tongue along it — feel it?'},
+  {name:'Hard Palate',emoji:'🏛️',info:'The hard "roof" of your mouth — passive articulator. Tongue moves toward it for palatal sounds like /ʃ/ (ship) and /tʃ/ (church). Front vowels are produced here.'},
+  {name:'Velum (Soft Palate)',emoji:'🎭',info:'The soft movable part at the back of the roof of your mouth. RAISES for oral sounds (closing nasal cavity). LOWERS for nasal sounds (/m/, /n/, /ŋ/) — air goes through the nose!'},
+  {name:'Vocal Folds',emoji:'🎙️',info:'Also called "vocal cords" — inside the larynx (voice box). When APART: voiceless sounds (/s/, /p/, /f/). When vibrating TOGETHER: voiced sounds (/z/, /b/, /v/, all vowels)!'},
+  {name:'Glottis',emoji:'🌀',info:'The space between the vocal folds. OPEN glottis = voiceless sounds. CLOSED/vibrating = voiced sounds. NARROWED = whisper! The /h/ sound is made at the glottis.'},
+];
+(function buildArtic(){
+  const g=document.getElementById('articGrid');if(!g)return;
+  articData.forEach((a,i)=>{
+    const c=document.createElement('div');c.className='artic-card';
+    c.innerHTML=`<h4>${a.emoji} ${a.name}</h4><p>Tap to learn!</p>`;
+    c.onclick=function(){
+      document.querySelectorAll('.artic-card').forEach(x=>x.classList.remove('selected'));
+      this.classList.add('selected');
+      document.getElementById('articInfo').textContent=a.info;
+    };
+    g.appendChild(c);
+  });
+})();
+
+// ===== IPA SOUND EXPLORER =====
+const soundData=[
+  {sym:'/p/',label:'pit',place:'Bilabial Stop',voice:'Voiceless',eg:'Party at Frigate Bay — /p/ starts it!'},
+  {sym:'/b/',label:'bay',place:'Bilabial Stop',voice:'Voiced',eg:'Bay Front — /b/ is your first sound!'},
+  {sym:'/t/',label:'Tim',place:'Alveolar Stop',voice:'Voiceless',eg:'Timothy Hill — /t/ leads the way!'},
+  {sym:'/d/',label:'dock',place:'Alveolar Stop',voice:'Voiced',eg:'Dock at the Ferry Terminal!'},
+  {sym:'/k/',label:'Carnival',place:'Velar Stop',voice:'Voiceless',eg:'Carnival vibes — /k/ opens!'},
+  {sym:'/g/',label:'game',place:'Velar Stop',voice:'Voiced',eg:'Game night on The Square!'},
+  {sym:'/f/',label:'ferry',place:'Labiodental Fricative',voice:'Voiceless',eg:'Ferry Terminal — /f/ first!'},
+  {sym:'/v/',label:'vibes',place:'Labiodental Fricative',voice:'Voiced',eg:'Reggae Beach vibes — /v/!'},
+  {sym:'/s/',label:'sugar',place:'Alveolar Fricative',voice:'Voiceless',eg:'Sugar cane — /s/ starts it!'},
+  {sym:'/z/',label:'zone',place:'Alveolar Fricative',voice:'Voiced',eg:'Friars Bay zone — /z/!'},
+  {sym:'/m/',label:'mango',place:'Bilabial Nasal',voice:'Voiced',eg:'Mango at Smurfs Barbeque!'},
+  {sym:'/n/',label:'night',place:'Alveolar Nasal',voice:'Voiced',eg:'Carnival night — /n/!'},
+  {sym:'/l/',label:'limin',place:'Lateral Approximant',voice:'Voiced',eg:'Liming on the Bay Front!'},
+  {sym:'/r/',label:'Reggae',place:'Rhotic Approximant',voice:'Voiced',eg:'Reggae Beach — /r/ rocks!'},
+  {sym:'/iː/',label:'sea',place:'Front High Vowel',voice:'Long',eg:'The sparkling sea at Friars Bay!'},
+  {sym:'/æ/',label:'Carnival',place:'Front Low Vowel',voice:'Short',eg:'/æ/ — the "a" in "Carnival"!'},
+  {sym:'/aɪ/',label:'sky',place:'Diphthong',voice:'Gliding',eg:'The sky above Brimstone Hill!'},
+  {sym:'/eɪ/',label:'Bay',place:'Diphthong',voice:'Gliding',eg:'Frigate BAY — /eɪ/ glides!'},
+];
+(function buildSounds(){
+  const g=document.getElementById('soundGrid');if(!g)return;
+  soundData.forEach((s,i)=>{
+    const b=document.createElement('button');b.className='sound-btn';
+    b.innerHTML=`${s.sym}<span>${s.label}</span>`;
+    b.onclick=function(){
+      document.querySelectorAll('.sound-btn').forEach(x=>x.classList.remove('active'));
+      this.classList.add('active');
+      document.getElementById('soundInfo').innerHTML=
+        `<strong>${s.sym}</strong> — ${s.place} | ${s.voice}<br><br>🌴 <em>${s.eg}</em><br><br>
+        ${s.voice==='Voiceless'?'🤫 Voiceless — put your hand on your throat. No vibration when you say this sound!':
+        s.voice==='Voiced'?'🔊 Voiced — put your hand on your throat. Feel the vibration? That\'s the vocal folds!':
+        '🎵 '+s.voice}`;
+    };
+    g.appendChild(b);
+  });
+})();
+
+// ===== MORPHEME BUILDER GAME =====
+const morphChallenges=[
+  {pieces:[{t:'un-',cls:'prefix'},{t:'happy',cls:'free'},{t:'-ness',cls:'suffix'}],
+   word:'unhappiness',meaning:'un- (not) + happy (free root) + -ness (state of) = "the state of not being happy"'},
+  {pieces:[{t:'teach',cls:'free'},{t:'-er',cls:'suffix'},{t:'-s',cls:'suffix'}],
+   word:'teachers',meaning:'teach (free root) + -er (one who does) + -s (plural) = "multiple people who teach"'},
+  {pieces:[{t:'class',cls:'free'},{t:'room',cls:'free'}],
+   word:'classroom',meaning:'class (free) + room (free) = compound noun — where Teacher Keimon teaches!'},
+  {pieces:[{t:'re-',cls:'prefix'},{t:'build',cls:'free'}],
+   word:'rebuild',meaning:'re- (again) + build (free root) = "to build again"'},
+];
+let morphIdx=0, morphBuilt=[];
+function buildMorphGame(){
+  const wrap=document.getElementById('morphGame');if(!wrap)return;
+  const ch=morphChallenges[morphIdx];
+  morphBuilt=[];
+  wrap.innerHTML=`
+    <div class="morph-display" id="morphDisplay">_ _ _</div>
+    <p style="font-size:0.82rem;color:#888;margin-bottom:10px;">Click the pieces in order to build: <strong>${ch.word}</strong></p>
+    <div class="morph-pieces" id="morphPieces"></div>
+    <div class="morph-result" id="morphResult"></div>
+    <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
+      <button onclick="morphReset()" style="background:var(--sea);color:white;border:none;padding:8px 18px;border-radius:16px;font-family:Righteous,cursive;cursor:pointer;">🔄 Reset</button>
+      <button onclick="morphNext()" style="background:var(--sun);color:var(--night);border:none;padding:8px 18px;border-radius:16px;font-family:Righteous,cursive;cursor:pointer;">⏭️ Next Word</button>
+    </div>
+    <div style="margin-top:10px;">
+      <div class="legend">
+        <span class="leg" style="background:#E8F5E9;color:var(--palm);border:1px solid var(--palm);">🟢 Free morpheme (root)</span>
+        <span class="leg" style="background:#E3F2FD;color:var(--night);border:1px solid var(--sea);">🔵 Prefix (before)</span>
+        <span class="leg" style="background:#FFF3E0;color:#804000;border:1px solid var(--mango);">🟠 Suffix (after)</span>
+      </div>
+    </div>`;
+  const piecesWrap=document.getElementById('morphPieces');
+  [...ch.pieces].sort(()=>Math.random()-0.5).forEach((p,i)=>{
+    const el=document.createElement('div');
+    el.className=`morph-piece ${p.cls}`;el.textContent=p.t;el.dataset.t=p.t;
+    el.onclick=function(){
+      if(this.classList.contains('used'))return;
+      morphBuilt.push(p.t);this.classList.add('used');
+      document.getElementById('morphDisplay').textContent=morphBuilt.join(' + ');
+      if(morphBuilt.length===ch.pieces.length){
+        const assembled=morphBuilt.join('').replace(/-/g,'');
+        const correct=assembled===ch.word||morphBuilt.join('')===ch.word;
+        const r=document.getElementById('morphResult');r.style.display='block';
+        if(correct){
+          document.getElementById('morphDisplay').style.background='var(--palm)';
+          document.getElementById('morphDisplay').textContent='✅ '+ch.word+'!';
+          r.textContent='🎉 '+ch.meaning;r.style.borderLeftColor='var(--palm)';
+        } else {
+          document.getElementById('morphDisplay').style.background='var(--coral)';
+          document.getElementById('morphDisplay').textContent='Try again!';
+          r.textContent='Not quite — try clicking Reset and building in the right order!';
+          r.style.borderLeftColor='var(--coral)';
+        }
+      }
+    };
+    piecesWrap.appendChild(el);
+  });
+}
+function morphReset(){morphIdx=morphIdx;buildMorphGame();}
+function morphNext(){morphIdx=(morphIdx+1)%morphChallenges.length;buildMorphGame();}
+buildMorphGame();
+
+// ===== DRAG-AND-DROP SORT GAME (with ✕ to return) =====
+let dragItem=null;
+
+function makeDraggable(el){
+  el.draggable=true;el.style.cursor='grab';
+  el.addEventListener('dragstart',function(e){
+    dragItem=el;setTimeout(()=>el.style.opacity='0.35',0);
+    e.dataTransfer.effectAllowed='move';
+  });
+  el.addEventListener('dragend',function(){
+    el.style.opacity='1';dragItem=null;
+    document.querySelectorAll('.sort-bin').forEach(b=>{b.style.borderColor='';b.style.background='';});
+  });
+  let tc=null,ox=0,oy=0;
+  el.addEventListener('touchstart',function(e){
+    dragItem=el;const t=e.touches[0],r=el.getBoundingClientRect();
+    ox=t.clientX-r.left;oy=t.clientY-r.top;
+    tc=el.cloneNode(true);
+    tc.style.cssText=`position:fixed;z-index:9999;pointer-events:none;opacity:0.85;
+      left:${t.clientX-ox}px;top:${t.clientY-oy}px;width:${r.width}px;margin:0;`;
+    document.body.appendChild(tc);el.style.opacity='0.3';
+  },{passive:true});
+  el.addEventListener('touchmove',function(e){
+    if(!tc)return;const t=e.touches[0];
+    tc.style.left=(t.clientX-ox)+'px';tc.style.top=(t.clientY-oy)+'px';
+    tc.style.display='none';
+    const under=document.elementFromPoint(t.clientX,t.clientY);tc.style.display='';
+    document.querySelectorAll('.sort-bin').forEach(b=>{b.style.borderColor='';b.style.background='';});
+    const bin=under&&(under.classList.contains('sort-bin')?under:under.closest('.sort-bin'));
+    if(bin){bin.style.borderColor='var(--sea)';bin.style.background='#f0faff';}
+  },{passive:true});
+  el.addEventListener('touchend',function(e){
+    if(tc){tc.remove();tc=null;}el.style.opacity='1';
+    document.querySelectorAll('.sort-bin').forEach(b=>{b.style.borderColor='';b.style.background='';});
+    const t=e.changedTouches[0];
+    const under=document.elementFromPoint(t.clientX,t.clientY);
+    const bin=under&&(under.classList.contains('sort-bin')?under:under.closest('.sort-bin'));
+    if(bin&&bin.dataset.bin) placeInBin(el,bin.dataset.bin,bin.dataset.game);
+    dragItem=null;
+  });
+}
+
+function setupBin(binEl,binId,gameId){
+  binEl.dataset.bin=binId;binEl.dataset.game=gameId;
+  binEl.addEventListener('dragover',function(e){
+    e.preventDefault();this.style.borderColor='var(--sea)';this.style.background='#f0faff';
+  });
+  binEl.addEventListener('dragleave',function(){this.style.borderColor='';this.style.background='';});
+  binEl.addEventListener('drop',function(e){
+    e.preventDefault();this.style.borderColor='';this.style.background='';
+    if(dragItem) placeInBin(dragItem,binId,gameId);
+  });
+}
+
+function placeInBin(el,binId,gameId){
+  const pw=document.getElementById('pw-'+binId);
+  if(!pw||pw.contains(el))return;
+  const poolId='pool-'+gameId;
+  el.style.cursor='default';el.draggable=false;
+  el.style.background='var(--sea)';el.style.color='white';
+  const oldX=el.querySelector('.remove-x');if(oldX)oldX.remove();
+  const x=document.createElement('span');x.className='remove-x';x.innerHTML='&times;';
+  x.title='Return to pool';
+  x.addEventListener('click',function(e){
+    e.stopPropagation();x.remove();
+    el.style.background='var(--sun)';el.style.color='var(--night)';
+    el.style.cursor='grab';el.draggable=true;
+    const pool=document.getElementById(poolId);pool.appendChild(el);
+    const fb=document.getElementById('fb-'+gameId);
+    fb.classList.remove('show','ok','bad');
+    checkGame(gameId);
+  });
+  el.appendChild(x);pw.appendChild(el);
+  checkGame(gameId);
+}
+
+function checkGame(gameId){
+  const pool=document.getElementById('pool-'+gameId);
+  if(!pool)return;
+  const poolEmpty=pool.querySelectorAll('.chip').length===0;
+  if(!poolEmpty)return;
+  const configs={
+    forms:{bins:['spoken','written']},
+    voice:{bins:['voiced','voiceless']},
+    morph:{bins:['inflect','derivat']},
+  };
+  const conf=configs[gameId];if(!conf)return;
+  let allCorrect=true;
+  conf.bins.forEach(bin=>{
+    const chips=[...document.querySelectorAll(`#pw-${bin} .chip`)];
+    chips.forEach(el=>{
+      const ok=el.dataset.ans===bin;
+      el.style.background=ok?'var(--lime)':'var(--coral)';
+      el.style.color='white';
+      if(!ok)allCorrect=false;
+    });
+  });
+  const fb=document.getElementById('fb-'+gameId);
+  if(allCorrect){
+    fb.className='sort-feedback show ok';
+    fb.textContent=gameId==='forms'?'🎉 Perfect! Spoken language is natural/oral; written uses symbols on paper!':
+      gameId==='voice'?'🎉 Perfect! Voiced = vocal folds vibrate. Voiceless = air passes freely!':
+      '🎉 Perfect! Inflectional = grammar only. Derivational = new meaning/class!';
+  } else {
+    fb.className='sort-feedback show bad';
+    fb.textContent='❌ Some are wrong — tap ✕ on the red chips to move them!';
+  }
+}
+
+function buildSortGame(gameId, items){
+  const pool=document.getElementById('pool-'+gameId);if(!pool)return;
+  const allBins=pool.closest('.card')||pool.closest('.card.coral')||pool.parentElement;
+  const binEls=allBins?allBins.querySelectorAll('.sort-bin'):[];
+  binEls.forEach(b=>setupBin(b,b.dataset.bin,gameId));
+  [...items].sort(()=>Math.random()-0.5).forEach((item,i)=>{
+    const el=document.createElement('div');
+    el.className='chip';el.textContent=item.text;
+    el.dataset.ans=item.ans;el.dataset.game=gameId;
+    makeDraggable(el);pool.appendChild(el);
+  });
+}
+
+// Initialize all sort games
+buildSortGame('forms',[
+  {text:'Uses vocal organs',ans:'spoken'},
+  {text:'Acquired naturally in childhood',ans:'spoken'},
+  {text:'Received through hearing',ans:'spoken'},
+  {text:'Uses letters/symbols',ans:'written'},
+  {text:'Preserved across time',ans:'written'},
+  {text:'Requires reading & writing skills',ans:'written'},
+]);
+
+buildSortGame('voice',[
+  {text:'/b/ (bay)',ans:'voiced'},
+  {text:'/p/ (palm)',ans:'voiceless'},
+  {text:'/z/ (zoo)',ans:'voiced'},
+  {text:'/s/ (sun)',ans:'voiceless'},
+  {text:'/m/ (mango)',ans:'voiced'},
+  {text:'/f/ (ferry)',ans:'voiceless'},
+  {text:'all vowels',ans:'voiced'},
+  {text:'/k/ (carnival)',ans:'voiceless'},
+]);
+
+buildSortGame('morph',[
+  {text:"-s (boys)",ans:'inflect'},
+  {text:"-ed (walked)",ans:'inflect'},
+  {text:"-ing (teaching)",ans:'inflect'},
+  {text:"-ness (happiness)",ans:'derivat'},
+  {text:"-er (teacher)",ans:'derivat'},
+  {text:"-ly (quickly)",ans:'derivat'},
+  {text:"-er/-est (faster)",ans:'inflect'},
+  {text:"un- (unhappy)",ans:'derivat'},
+]);
+
+// Setup all bins
+['spoken','written','voiced','voiceless','inflect','derivat'].forEach(binId=>{
+  const el=document.getElementById('bin-'+binId);
+  if(el&&!el.dataset.bin) setupBin(el,binId,el.dataset.game);
+});
+
+// ===== QUIZ ENGINE =====
+let ans={},matchGroups={};
+function mc(btn,q,r){
+  if(ans[q]!==undefined)return;
+  const blk=document.getElementById('qb'+q),fb=document.getElementById('fb'+q);
+  blk.querySelectorAll('.mco').forEach(b=>b.disabled=true);
+  if(r==='c'){btn.classList.add('sc');ans[q]=true;blk.classList.add('correct');fb.className='qfb c';fb.innerHTML=qFB(q,true);}
+  else{btn.classList.add('sw');ans[q]=false;blk.classList.add('incorrect');
+    blk.querySelectorAll('.mco').forEach(b=>{if(b.getAttribute('onclick').includes("'c'"))b.classList.add('show-c');});
+    fb.className='qfb w';fb.innerHTML=qFB(q,false);}
+  prog();
+}
+function tf(btn,q,isC){
+  if(ans[q]!==undefined)return;
+  const blk=document.getElementById('qb'+q),fb=document.getElementById('fb'+q);
+  blk.querySelectorAll('.tfo').forEach(b=>b.disabled=true);
+  if(isC){btn.classList.add('sc');ans[q]=true;blk.classList.add('correct');fb.className='qfb c';fb.innerHTML=qFB(q,true);}
+  else{btn.classList.add('sw');ans[q]=false;blk.classList.add('incorrect');fb.className='qfb w';fb.innerHTML=qFB(q,false);}
+  prog();
+}
+function fill19(){
+  const a=document.getElementById('f19a').value,b=document.getElementById('f19b').value;
+  if(!a||!b)return;if(ans[19]!==undefined)return;
+  const fa=document.getElementById('f19a'),fb19=document.getElementById('f19b');
+  const blk=document.getElementById('qb19'),fb=document.getElementById('fb19');
+  const ok=a==='c'&&b==='c';
+  ans[19]=ok;fa.className='fill-sel '+(a==='c'?'c':'w');fb19.className='fill-sel '+(b==='c'?'c':'w');
+  blk.classList.add(ok?'correct':'incorrect');fb.className='qfb '+(ok?'c':'w');fb.innerHTML=qFB(19,ok);
+  fa.disabled=true;fb19.disabled=true;prog();
+}
+function fill31(){
+  const a=document.getElementById('f31a').value,b=document.getElementById('f31b').value;
+  if(!a||!b)return;if(ans[31]!==undefined)return;
+  const fa=document.getElementById('f31a'),fb31=document.getElementById('f31b');
+  const blk=document.getElementById('qb31'),fb=document.getElementById('fb31');
+  const ok=a==='c'&&b==='c';
+  ans[31]=ok;fa.className='fill-sel '+(a==='c'?'c':'w');fb31.className='fill-sel '+(b==='c'?'c':'w');
+  blk.classList.add(ok?'correct':'incorrect');fb.className='qfb '+(ok?'c':'w');fb.innerHTML=qFB(31,ok);
+  fa.disabled=true;fb31.disabled=true;prog();
+}
+function doMatch(item){
+  if(item.classList.contains('matched'))return;
+  const blk=item.closest('.qb'),qId=blk.id;
+  if(!matchGroups[qId])matchGroups[qId]={left:null,right:null,count:0,total:blk.querySelectorAll('.left-item').length};
+  const g=matchGroups[qId];
+  if(item.classList.contains('left-item')){if(g.left)g.left.classList.remove('sel-l');g.left=item;item.classList.add('sel-l');}
+  else g.right=item;
+  if(g.left&&g.right){
+    if(g.left.dataset.p===g.right.dataset.p){
+      g.left.classList.remove('sel-l');g.left.classList.add('matched');g.right.classList.add('matched');g.count++;
+    } else {
+      g.left.classList.remove('sel-l');g.left.classList.add('wrong-m');g.right.classList.add('wrong-m');
+      setTimeout(()=>{g.left.classList.remove('wrong-m');g.right.classList.remove('wrong-m');},500);
+    }
+    g.left=null;g.right=null;
+    if(g.count===g.total){
+      const qNum=parseInt(qId.replace('qb',''));ans[qNum]=true;
+      blk.classList.add('correct');const fb=document.getElementById('fb'+qNum);
+      fb.className='qfb c';fb.innerHTML=qFB(qNum,true);prog();
+    }
+  }
+}
+function prog(){
+  document.getElementById('progBar').style.width=(Object.keys(ans).length/36*100)+'%';
+}
+function qFB(q,c){
+  const m={
+    1:[`✅ Linguistics is SCIENTIFIC — it observes, collects data, and analyses real language use. It treats language as systematic and rule-governed!`,`Linguistics = scientific study. It uses real data and observation, NOT textbook opinions or rules about how people "should" speak.`],
+    2:[`✅ TRUE! Chomsky's Universal Grammar proposes we're ALL born with an innate language faculty — a built-in blueprint. That's why every Kittitian child learns to talk without being formally taught grammar!`,`TRUE — Chomsky's UG is exactly this innate blueprint. It explains why children worldwide learn language so quickly and naturally.`],
+    3:[`✅ Emotive/Expressive! Jillian is expressing her feelings (awe at the sunset). Oma Lu at Carnival does this constantly — pure feeling in words!`,`EMOTIVE function = expressing feelings and attitudes. "Isn't it beautiful!" is all about the speaker's inner reaction, not conveying facts.`],
+    4:[`✅ FALSE! Language is ARBITRARY — no natural connection between "sun" (the sound) and ☀️ (the thing). Different languages prove it: Spanish says "sol," French says "soleil" — different sounds, same sun!`,`FALSE — this is ARBITRARINESS. The word has no inherent connection to what it represents. Convention within a community creates the link!`],
+    5:[`✅ Phatic function! "Hi, how are you?" is social bonding — it maintains relationships, not convey information. Teacher Keimon and Kerine chatting is pure phatic communion!`,`PHATIC function = language for social interaction. "How are you?" isn't a medical inquiry — it's a social ritual!`],
+    6:[`✅ Sociolinguistics! It studies language AND society — why different regions, classes, ages speak differently. Why Kittitians and Jamaicans sound different at Reggae Beach!`,`Sociolinguistics = language + society. Psycholinguistics = language + mind. Applied = practical teaching. Historical = change over time.`],
+    7:[`✅ FALSE! That's SYNTAX — the study of how words combine into grammatical sentences. SEMANTICS studies MEANING — what words and sentences mean.`,`FALSE — Syntax = sentence structure. Semantics = MEANING. Don't mix them up!`],
+    8:[`🎉 All matched! Phonetics=production of speech sounds. Morphology=internal word structure. Pragmatics=language in social context. Syntax=words into sentences!`,`Phonetics→sounds. Morphology→word parts. Pragmatics→context/use. Syntax→sentence structure.`],
+    9:[`✅ "this"! [ðɪs] = the /ð/ sound (as in "the"), /ɪ/ (short i), /s/. Put them together: "this"! The IPA is universal — always one symbol, one sound!`,`[ðɪs] = "this". /ð/ = the voiced dental fricative (like the "th" in "the"). /ɪ/ = short i. /s/ = s. "this"!`],
+    10:[`✅ FALSE! ARTICULATORY phonetics studies HOW sounds are PRODUCED by the vocal organs. AUDITORY phonetics studies perception — how ears and brain HEAR sounds!`,`FALSE — Articulatory=production. Acoustic=physical properties. Auditory=perception/hearing. Three different branches!`],
+    11:[`✅ Bilabial! "Bi" = two, "labial" = lip. BOTH lips come together for /p/, /b/, /m/. Say "Basseterre" and feel your lips press together for the /b/!`,`Bilabial = BOTH lips. Labiodental = lower lip + upper teeth (/f/,/v/). Alveolar = tongue + ridge behind teeth. Velar = back of tongue + soft palate.`],
+    12:[`✅ Fricative! Fricatives force air through a narrow gap creating friction. /f/ (Frigate!), /s/ (sugar!), /v/, /z/, /θ/ are all fricatives — that hissing, buzzing quality!`,`Fricatives = friction from narrow gap. Stops = complete blockage then release. Affricates = stop+fricative. Nasals = air through nose.`],
+    13:[`✅ FALSE! Vowels are the OPPOSITE — produced WITH FREE airflow, NO blockage! Consonants involve blockage/restriction. Vowels are the open, free-flowing sounds!`,`FALSE — Vowels = NO blockage, free airflow, vocal folds vibrate. CONSONANTS involve blockage or restriction!`],
+    14:[`✅ Diphthong! /eɪ/ in "Bay" is a DIPHTHONG — your tongue glides from the /e/ position to the /ɪ/ position within ONE syllable. "Bay" = /beɪ/. Feel the glide!`,`/eɪ/ = diphthong — a GLIDING vowel moving between two positions. Monophthongs are pure single sounds. /eɪ/ is the sound in "day", "pay", "Bay"!`],
+    15:[`🎉 All matched! Open=voiceless sounds, Vibrating=voiced sounds, Narrowed=whisper. The glottis controls ALL of this — it's the gateway to sound!`,`Open glottis→voiceless. Vibrating glottis→voiced. Narrowed→whisper. Touch your throat — feel the difference between /s/ (voiceless) and /z/ (voiced)!`],
+    16:[`✅ Intonation! Suprasegmentals operate ABOVE segments — they spread over syllables, words, whole sentences. Stress, pitch, tone, and intonation are all suprasegmentals. Individual sounds like /p/ or /æ/ are SEGMENTS.`,`Intonation = suprasegmental — it spreads over a whole phrase. Individual sounds (/p/, /æ/) are SEGMENTS. Suprasegmentals ride ON TOP.`],
+    17:[`✅ FALSE! English has LEXICAL stress — unpredictable, stored in the mental dictionary word by word! "contract" (noun) vs "contract" (verb) — same word, stress shifts! French has more fixed/predictable stress.`,`FALSE — English has LEXICAL (unpredictable) stress. Not always first syllable! "inCREASE" (verb) vs "INcrease" (noun) proves it.`],
+    18:[`✅ Yes/No question! Rising intonation in English typically signals a yes/no question — the voice goes UP at the end, inviting a yes or no answer. WH-questions (where, when, who) use FALLING intonation!`,`Rising↑ = yes/no question. Falling↓ = statement or WH-question. Fall-rise↘↗ = uncertainty/politeness.`],
+    19:[`✅ English has LEXICAL stress — stored in the dictionary per word. And stress signals GRAMMATICAL CATEGORY — noun vs verb! Sugar EXports (noun) vs we exPORT sugar (verb)!`,`Lexical stress = not predictable, stored mentally. Stress position = grammatical signal (noun vs verb for many pairs)!`],
+    20:[`✅ Two syllables! "Brim-stone" — /brɪm.stəʊn/. Each syllable has ONE vowel sound. Count the vowel sounds: /ɪ/ in Brim, /əʊ/ in stone = 2 syllables!`,`"Brim-stone" = 2 syllables. Each syllable has exactly ONE vowel sound. BrimSTONE — clap once for each!`],
+    21:[`✅ TRUE! A morpheme is the smallest unit of meaning. You cannot split "teach" into smaller meaningful pieces. But "teacher" CAN be split: teach + er. So "teach" alone is ONE morpheme.`,`TRUE — morpheme = smallest meaningful unit. Cannot be broken further. "boy" = 1 morpheme. "boy+ish" = 2 morphemes.`],
+    22:[`✅ Two morphemes! "teach" is a FREE morpheme (the root verb). "-er" is a BOUND derivational morpheme (one who does). Together they create "teacher" — the person who teaches!`,`teacher = teach (free/root) + -er (bound derivational suffix). The -er changes a verb into a noun (agent)!`],
+    23:[`✅ TRUE! Free morphemes are independent — they can stand alone. "school", "boy", "teach", "run" all work as complete words. Bound morphemes like -ment cannot stand alone!`,`TRUE — Free morpheme = can stand alone as a word. Bound morpheme = must attach to something!`],
+    24:[`✅ Past tense! The "-ed" inflectional morpheme marks that an action happened in the PAST. "walked" = walk (action) + -ed (it happened before now). Inflectional = grammar signal only!`,`-ed = past tense marker. Other inflectionals: -s (plural/3rd person), -ing (continuous), -er/-est (comparison).`],
+    25:[`🎉 All matched! Compounding=classroom, Reduplication=bye-bye, Blending=brunch, Derivation=quickly. Four amazing ways languages build new words!`,`Compounding=join two free morphemes. Reduplication=repeat (or part of a word). Blending=merge word parts. Derivation=add bound morpheme to change class/meaning.`],
+    26:[`✅ 3 morphemes: "un-" (prefix meaning NOT) + "happy" (free root adjective) + "-ness" (suffix creating a noun). UN-HAPPY-NESS! Just like un-happy is 2, unhappiness adds one more!`,`un+happy+ness = 3. "un" is a bound prefix. "happy" is the free root. "ness" is a bound suffix. Each is a separate morpheme!`],
+    27:[`✅ FALSE! BOUND morphemes CANNOT stand alone — that's their defining feature! They MUST be attached to a free morpheme/root. "-ment" alone is meaningless. "development" works!`,`FALSE — BOUND morphemes cannot stand alone. That's what "bound" means — they're ATTACHED! Free morphemes (school, teach, run) stand alone.`],
+    28:[`✅ Derivational morphemes CHANGE the meaning or WORD CLASS! Kind (Adj) + -ness = Kindness (Noun). Quick (Adj) + -ly = Quickly (Adv). They CREATE new lexical items!`,`Derivational = changes class or meaning, creates new words. Inflectional = grammar only, no class change (-ed, -s, -ing).`],
+    29:[`✅ Productivity (Creativity)! Language lets us produce UNLIMITED new sentences never heard before — and others understand them! "The Sugar Mas costume shimmered at Reggae Beach" — new sentence, perfectly understood!`,`PRODUCTIVITY = unlimited new sentences. Displacement = talk about past/future/elsewhere. Arbitrariness = no natural form-meaning link.`],
+    30:[`✅ TRUE! Displacement = we can discuss things not present in time or space. Talking about last Christmas at Friars Bay? You're using displacement! Animals mostly cannot do this.`,`TRUE — Displacement lets us discuss the past, future, and imaginary. "Remember Carnival 2019?" — that's displacement!`],
+    31:[`✅ Language families share a common ANCESTOR (proto-language) and similarities in sound systems, word formation, AND sentence structure!`,`Language families = common ancestor + shared phonology + morphology + SYNTAX. English and Spanish are both Indo-European — related!`],
+    32:[`✅ /m/ is a Bilabial Nasal! Lips together (bilabial) AND the velum lowers so air passes through the NASAL cavity. Hold your nose and try to say /m/ — you can't! That's because it needs the nasal passage!`,`/m/ = bilabial (lips together) + nasal (velum down, air through nose). Oral consonants keep the velum UP. Nasal sounds lower it DOWN.`],
+    33:[`✅ Reduplication! Repeating all or part of a word — "big-big," "nice-nice," "cold-cold" — is reduplication for emphasis. It's common in Caribbean Creoles and many languages worldwide!`,`Reduplication = repeating a word/part for emphasis or grammatical meaning. "Big-big" = very big. Common in Kittitian speech!`],
+    34:[`🎉 All matched! Arbitrariness=no natural word-meaning link. Duality=sounds→words. Cultural Transmission=learned socially. Displacement=talk about absent things!`,`Arbitrariness→no natural link. Duality→two levels (sounds→words). Cultural Transmission→learned not inherited. Displacement→absent things!`],
+    35:[`✅ FALSE! AUDITORY phonetics studies perception — how ears and brain HEAR sounds. ARTICULATORY phonetics studies how sounds are PRODUCED by the vocal organs (lungs, tongue, lips, etc.)!`,`FALSE — Articulatory=PRODUCTION (the mouth/throat doing work). Auditory=PERCEPTION (the ear/brain receiving). Acoustic=physical sound wave properties.`],
+    36:[`✅ /tʃ/ is an AFFRICATE — a stop followed immediately by a fricative! /t/ (complete stop) + /ʃ/ (fricative) together make "ch" as in "chair" and "Carnival chair"!`,`Affricates = stop + fricative fused together. /tʃ/ = /t/ + /ʃ/ (chair, church). /dʒ/ = /d/ + /ʒ/ (jump, judge). A unique two-part sound!`],
+  };
+  const r=m[q];return r?(c?r[0]:r[1]):(c?'✅ Correct!':'❌ Review that section!');
+}
+function submitQ(){
+  let score=Object.values(ans).filter(v=>v===true).length;
+  document.getElementById('scoreNum').textContent=score;
+  let msg='',emoji='';
+  if(score>=33){msg="OUTSTANDING! Adiaha and Kerine are screaming! Jillian is SO proud! Teacher Keimon is a Linguistics QUEEN! 👑";emoji="🏆";}
+  else if(score>=26){msg="Excellent! Oma Lu is doing her praise dance at Sugar Mas! You know your linguistics! 🎉";emoji="🌟";}
+  else if(score>=18){msg="Great work! Geron says 'Almost there!' — review a few sections at Reggae Beach and try again! 💪";emoji="💪";}
+  else if(score>=10){msg="Good start! Aviana and Janae believe in you — head back to the sections and review! 📚";emoji="🌈";}
+  else{msg="Every scholar starts somewhere! Review the notes, grab a mango juice at Smurfs, and come back! ❤️";emoji="💛";}
+  document.getElementById('scoreMsg').textContent=emoji+' '+msg;
+  document.getElementById('scoreBoard').style.display='block';
+  document.getElementById('scoreBoard').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function retryQ(){
+  ans={};matchGroups={};prog();
+  document.querySelectorAll('.qb').forEach(b=>b.className='qb');
+  document.querySelectorAll('.mco').forEach(b=>{b.className='mco';b.disabled=false;});
+  document.querySelectorAll('.tfo').forEach(b=>{b.className='tfo '+(b.classList.contains('tc')?'tc':'fc');b.disabled=false;});
+  document.querySelectorAll('.qfb').forEach(f=>{f.className='qfb';f.innerHTML='';});
+  document.querySelectorAll('.mi').forEach(m=>{m.className='mi '+(m.classList.contains('left-item')?'left-item':'right-item');});
+  ['f19a','f19b','f31a','f31b'].forEach(id=>{const el=document.getElementById(id);if(el){el.value='';el.className='fill-sel';el.disabled=false;}});
+  document.getElementById('scoreBoard').style.display='none';
+  document.querySelector('.quiz-wrap').scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>
